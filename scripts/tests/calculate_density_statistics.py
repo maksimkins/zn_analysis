@@ -7,6 +7,10 @@ import urllib.error
 import urllib.request
 
 import gemmi
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import requests
 from scipy import ndimage
@@ -22,6 +26,7 @@ TEST_CASES = {
     "6jqx": {
         "file_format": "pdb",
         "target_chain": "A",
+        "target_residue": "ZN",
         "target_seqid_num": 402,
         "target_seqid_icode": " ",
         "target_atom": "ZN",
@@ -29,6 +34,7 @@ TEST_CASES = {
     "5w90": {
         "file_format": "pdb",
         "target_chain": "A",
+        "target_residue": "ZN",
         "target_seqid_num": 301,
         "target_seqid_icode": " ",
         "target_atom": "ZN",
@@ -36,6 +42,7 @@ TEST_CASES = {
     "4q08": {
         "file_format": "pdb",
         "target_chain": "A",
+        "target_residue": "ZN",
         "target_seqid_num": 301,
         "target_seqid_icode": " ",
         "target_atom": "ZN",
@@ -43,6 +50,7 @@ TEST_CASES = {
     "6i47": {
         "file_format": "cif",
         "target_chain": "AAA",
+        "target_residue": "ZN",
         "target_seqid_num": 301,
         "target_seqid_icode": " ",
         "target_atom": "ZN",
@@ -51,6 +59,8 @@ TEST_CASES = {
 
 IQR_MULTIPLIERS = [1.0, 1.5, 2.0, 3.0, 1_000_000.0]
 ENVIRONMENT_RADIUS = 4.0
+PRIMARY_IQR_MULTIPLIER = 1.5
+WRITE_DIAGNOSTIC_MAPS = False
 
 
 # Copied from 02_Computhing_Correlations.ipynb.
@@ -89,7 +99,17 @@ def compute_fisher_z_field(rho1, rho2, sigmas_voxels):
 
     fisher_z_field = np.arctanh(raw_correlation)
 
-    return fisher_z_field.astype(np.float32)
+    # The call site passes rho1=simulated and rho2=experimental.
+    diagnostic_fields = {
+        "simulated_local_mean": M_rho1.astype(np.float32),
+        "experimental_local_mean": M_rho2.astype(np.float32),
+        "simulated_local_variance": var_rho1.astype(np.float32),
+        "experimental_local_variance": var_rho2.astype(np.float32),
+        "local_covariance": numerator.astype(np.float32),
+        "pearson_denominator": denominator.astype(np.float32),
+    }
+
+    return fisher_z_field.astype(np.float32), diagnostic_fields
 
 
 # Copied from 03_Calculate_Z_Scores.ipynb.
@@ -123,6 +143,7 @@ def calculate_all_zeta_scores(structure, corr_grid, iqr_multiplier=1.5):
                     "atom": atom.name,
                     "fisher_z_val": fisher_z,
                     "b_factor": atom.b_iso,
+                    "occupancy": atom.occ,
                 }
             )
 
@@ -152,10 +173,248 @@ def calculate_all_zeta_scores(structure, corr_grid, iqr_multiplier=1.5):
     return z_mean_global, z_std_global, all_results, lower_bound, upper_bound
 
 
+def format_atom_identifier(row, include_b_and_occupancy=False):
+    insertion_code = str(row["seqid_icode"]).strip()
+    label = (
+        f"{row['chain']}:{row['residue']} "
+        f"{row['seqid_num']}{insertion_code} {row['atom']}"
+    )
+    symmetry_code = str(row.get("symmetry_code", "")).strip()
+    if symmetry_code and symmetry_code != "1_555":
+        label += f" [{symmetry_code}]"
+    if row.get("role") == "target":
+        label = f"TARGET: {label}"
+    if include_b_and_occupancy:
+        label += (
+            f" | B={float(row['b_factor']):.2f} A^2, "
+            f"occ={float(row['occupancy']):.2f}"
+        )
+    return label
+
+
+def _rows_for_primary_iqr(all_atom_rows):
+    return [
+        row
+        for row in all_atom_rows
+        if float(row["iqr_multiplier"]) == PRIMARY_IQR_MULTIPLIER
+    ]
+
+
+def make_plots(all_atom_rows, all_summary_rows):
+    primary_rows = _rows_for_primary_iqr(all_atom_rows)
+    available_pdb_ids = [
+        pdb_id
+        for pdb_id in TEST_CASES
+        if any(row["pdb_id"] == pdb_id for row in primary_rows)
+    ]
+    if not available_pdb_ids:
+        return
+
+    figure, axes = plt.subplots(2, 2, figsize=(24, 17), squeeze=False)
+    for axis, pdb_id in zip(axes.flat, available_pdb_ids):
+        rows = sorted(
+            [row for row in primary_rows if row["pdb_id"] == pdb_id],
+            key=lambda row: row["zeta_score"],
+        )
+        labels = [format_atom_identifier(row, True) for row in rows]
+        values = [row["zeta_score"] for row in rows]
+        colors = [
+            "crimson"
+            if value < -3
+            else "darkorange"
+            if value < -2
+            else "steelblue"
+            for value in values
+        ]
+        bars = axis.barh(labels, values, color=colors)
+        for bar, row in zip(bars, rows):
+            if row["role"] == "target":
+                bar.set_edgecolor("black")
+                bar.set_linewidth(2.5)
+                bar.set_hatch("//")
+        axis.axvline(-2, color="darkorange", linestyle="--", linewidth=1)
+        axis.axvline(-3, color="crimson", linestyle="--", linewidth=1)
+        axis.set_title(f"{pdb_id.upper()} | 4 A around target")
+        axis.set_xlabel("Zeta score")
+        axis.invert_yaxis()
+    for axis in list(axes.flat)[len(available_pdb_ids) :]:
+        axis.set_visible(False)
+    figure.suptitle(
+        f"Local-environment zeta scores (IQR = {PRIMARY_IQR_MULTIPLIER})"
+    )
+    figure.tight_layout()
+    figure.savefig(
+        os.path.join(RESULTS_DIRECTORY, "zetta.png"), dpi=300, bbox_inches="tight"
+    )
+    plt.close(figure)
+
+    figure, axes = plt.subplots(2, 2, figsize=(24, 17), squeeze=False)
+    for axis, pdb_id in zip(axes.flat, available_pdb_ids):
+        rows = sorted(
+            [row for row in primary_rows if row["pdb_id"] == pdb_id],
+            key=lambda row: row["raw_correlation"],
+        )
+        labels = [format_atom_identifier(row, True) for row in rows]
+        colors = [
+            "crimson" if row["role"] == "target" else "steelblue" for row in rows
+        ]
+        axis.barh(
+            labels, [row["raw_correlation"] for row in rows], color=colors
+        )
+        axis.set_title(f"{pdb_id.upper()} | 4 A around target")
+        axis.set_xlabel("Raw Pearson correlation (higher is better)")
+        axis.set_xlim(-1.0, 1.0)
+        axis.invert_yaxis()
+    for axis in list(axes.flat)[len(available_pdb_ids) :]:
+        axis.set_visible(False)
+    figure.suptitle(
+        f"Local-environment raw correlation (IQR = {PRIMARY_IQR_MULTIPLIER})"
+    )
+    figure.tight_layout()
+    figure.savefig(
+        os.path.join(RESULTS_DIRECTORY, "raw_correlation.png"),
+        dpi=300,
+        bbox_inches="tight",
+    )
+    plt.close(figure)
+
+    figure, axes = plt.subplots(2, 2, figsize=(20, 16), squeeze=False)
+    for axis, pdb_id in zip(axes.flat, available_pdb_ids):
+        rows = [row for row in primary_rows if row["pdb_id"] == pdb_id]
+        for row in rows:
+            is_target = row["role"] == "target"
+            axis.scatter(
+                row["experimental_local_variance"],
+                row["b_factor"],
+                color="crimson" if is_target else "steelblue",
+                marker="*" if is_target else "o",
+                s=160 if is_target else 45,
+                zorder=3 if is_target else 2,
+            )
+            axis.annotate(
+                format_atom_identifier(row),
+                (row["experimental_local_variance"], row["b_factor"]),
+                xytext=(4, 4),
+                textcoords="offset points",
+                fontsize=7,
+            )
+        axis.set_title(pdb_id.upper())
+        axis.set_xlabel("Experimental local variance (raw map units^2)")
+        axis.set_ylabel("Atomic B-factor (A^2)")
+        axis.grid(alpha=0.25)
+    for axis in list(axes.flat)[len(available_pdb_ids) :]:
+        axis.set_visible(False)
+    figure.suptitle("B-factor versus raw experimental local variance")
+    figure.tight_layout()
+    figure.savefig(
+        os.path.join(RESULTS_DIRECTORY, "b_factor_vs_experimental_variance.png"),
+        dpi=300,
+        bbox_inches="tight",
+    )
+    plt.close(figure)
+
+    figure, axes = plt.subplots(
+        len(available_pdb_ids), 2, figsize=(24, 6 * len(available_pdb_ids)), squeeze=False
+    )
+    for row_index, pdb_id in enumerate(available_pdb_ids):
+        rows = sorted(
+            [row for row in primary_rows if row["pdb_id"] == pdb_id],
+            key=lambda row: row["distance_to_zn"],
+        )
+        positions = np.arange(len(rows))
+        labels = [format_atom_identifier(row) for row in rows]
+        for column_index, (experimental_key, simulated_key, title) in enumerate(
+            [
+                (
+                    "experimental_local_mean",
+                    "simulated_local_mean",
+                    "Local mean",
+                ),
+                (
+                    "experimental_local_variance",
+                    "simulated_local_variance",
+                    "Local variance",
+                ),
+            ]
+        ):
+            axis = axes[row_index, column_index]
+            height = 0.36
+            axis.barh(
+                positions - height / 2,
+                [row[experimental_key] for row in rows],
+                height=height,
+                color="steelblue",
+                label="Experimental",
+            )
+            axis.barh(
+                positions + height / 2,
+                [row[simulated_key] for row in rows],
+                height=height,
+                color="darkorange",
+                label="Simulated",
+            )
+            axis.set_yticks(positions, labels=labels)
+            axis.invert_yaxis()
+            axis.set_title(f"{pdb_id.upper()} | {title}")
+            axis.set_xlabel("Raw map units" if column_index == 0 else "Raw map units^2")
+            axis.legend()
+    figure.suptitle("Experimental and simulated local density moments")
+    figure.tight_layout()
+    figure.savefig(
+        os.path.join(RESULTS_DIRECTORY, "local_density_moments.png"),
+        dpi=300,
+        bbox_inches="tight",
+    )
+    plt.close(figure)
+
+    figure, axes = plt.subplots(1, 3, figsize=(20, 6), squeeze=False)
+    sensitivity_fields = [
+        ("target_zeta", "Target zeta score"),
+        ("reference_fisher_mean", "Reference Fisher-z mean"),
+        ("reference_fisher_std", "Reference Fisher-z standard deviation"),
+    ]
+    multiplier_labels = [
+        "No filter" if multiplier >= 1_000_000 else f"{multiplier:g}"
+        for multiplier in IQR_MULTIPLIERS
+    ]
+    for axis, (field, title) in zip(axes.flat, sensitivity_fields):
+        for pdb_id in available_pdb_ids:
+            rows_by_multiplier = {
+                float(row["iqr_multiplier"]): row
+                for row in all_summary_rows
+                if row["pdb_id"] == pdb_id
+            }
+            values = [
+                rows_by_multiplier.get(multiplier, {}).get(field, math.nan)
+                for multiplier in IQR_MULTIPLIERS
+            ]
+            axis.plot(
+                np.arange(len(IQR_MULTIPLIERS)),
+                values,
+                marker="o",
+                label=pdb_id.upper(),
+            )
+        axis.set_xticks(np.arange(len(IQR_MULTIPLIERS)), multiplier_labels)
+        axis.set_xlabel("B-factor IQR multiplier")
+        axis.set_ylabel(title)
+        axis.set_title(title)
+        axis.grid(alpha=0.25)
+    axes[0, 0].legend()
+    figure.suptitle("Zeta-reference sensitivity to the B-factor filter")
+    figure.tight_layout()
+    figure.savefig(
+        os.path.join(RESULTS_DIRECTORY, "hyper_param_zetta.png"),
+        dpi=300,
+        bbox_inches="tight",
+    )
+    plt.close(figure)
+
+
 def main():
 
     all_atom_rows = []
     all_summary_rows = []
+    os.makedirs(RESULTS_DIRECTORY, exist_ok=True)
 
     for pdb_id, test_case in TEST_CASES.items():
         print(f"\n===== {pdb_id.upper()} =====")
@@ -297,7 +556,7 @@ def main():
                 sigma_angstroms / spacing_w,
             )
 
-            fisher_z_field = compute_fisher_z_field(
+            fisher_z_field, diagnostic_fields = compute_fisher_z_field(
                 simulated_array, experimental_array, sigmas_voxels
             )
 
@@ -322,6 +581,7 @@ def main():
 
             target_tuple = (
                 test_case["target_chain"],
+                test_case["target_residue"],
                 test_case["target_seqid_num"],
                 test_case["target_seqid_icode"],
                 test_case["target_atom"],
@@ -332,6 +592,7 @@ def main():
             for cra in structure[0].all():
                 atom_tuple = (
                     cra.chain.name,
+                    cra.residue.name,
                     cra.residue.seqid.num,
                     cra.residue.seqid.icode,
                     cra.atom.name,
@@ -339,6 +600,7 @@ def main():
                 atom_details[atom_tuple] = {
                     "element": cra.atom.element.name,
                     "occupancy": cra.atom.occ,
+                    "position": cra.atom.pos,
                 }
                 if atom_tuple == target_tuple:
                     target_position = cra.atom.pos
@@ -349,7 +611,9 @@ def main():
             search = gemmi.NeighborSearch(
                 structure[0], structure.cell, ENVIRONMENT_RADIUS
             )
-            search.populate()
+            # Keep waters/ligands locally; exclude only H/D. The zeta reference
+            # population remains polymer-only in calculate_all_zeta_scores().
+            search.populate(include_h=False)
             nearby_marks = search.find_atoms(
                 target_position, "\0", radius=ENVIRONMENT_RADIUS
             )
@@ -359,14 +623,50 @@ def main():
                 cra = mark.to_cra(structure[0])
                 atom_tuple = (
                     cra.chain.name,
+                    cra.residue.name,
                     cra.residue.seqid.num,
                     cra.residue.seqid.icode,
                     cra.atom.name,
                 )
-                distance = target_position.dist(mark.pos)
-                if atom_tuple not in environment or distance < environment[atom_tuple]:
-                    environment[atom_tuple] = distance
-            environment[target_tuple] = 0.0
+                nearest_image = structure.cell.find_nearest_pbc_image(
+                    target_position, cra.atom.pos, mark.image_idx
+                )
+                distance = nearest_image.dist()
+                symmetry_code = nearest_image.symmetry_code()
+                if distance > ENVIRONMENT_RADIUS + 1e-3:
+                    raise ValueError(
+                        f"Neighbor-search distance {distance:.3f} A exceeds "
+                        f"the {ENVIRONMENT_RADIUS:.1f} A radius for {atom_tuple}"
+                    )
+                environment_key = atom_tuple + (symmetry_code,)
+                if (
+                    environment_key not in environment
+                    or distance < environment[environment_key]
+                ):
+                    environment[environment_key] = distance
+            target_environment_key = target_tuple + ("1_555",)
+            environment[target_environment_key] = 0.0
+
+            diagnostic_values = {}
+            for field_name, field_values in diagnostic_fields.items():
+                diagnostic_map = gemmi.read_ccp4_map(map_2fo_fc_path)
+                diagnostic_array = np.array(diagnostic_map.grid, copy=False)
+                diagnostic_array[:] = field_values
+                diagnostic_map.update_ccp4_header(2, True)
+
+                diagnostic_values[field_name] = {
+                    atom_tuple: float(
+                        diagnostic_map.grid.interpolate_value(details["position"])
+                    )
+                    for atom_tuple, details in atom_details.items()
+                }
+
+                if WRITE_DIAGNOSTIC_MAPS:
+                    diagnostic_map_path = os.path.join(
+                        output_dir, f"{pdb_id}_{field_name}.ccp4"
+                    )
+                    diagnostic_map.write_ccp4_map(diagnostic_map_path)
+                    print(f"Diagnostic map written: {diagnostic_map_path}")
 
             corr_map = gemmi.read_ccp4_map(fisher_z_map_path)
             corr_grid = corr_map.grid
@@ -380,6 +680,7 @@ def main():
                 results_lookup = {
                     (
                         result["chain"],
+                        result["residue"],
                         result["seqid_num"],
                         result["seqid_icode"],
                         result["atom"],
@@ -388,7 +689,9 @@ def main():
                 }
 
                 current_rows = []
-                for atom_tuple, distance in environment.items():
+                for environment_key, distance in environment.items():
+                    atom_tuple = environment_key[:5]
+                    symmetry_code = environment_key[5]
                     if atom_tuple not in results_lookup:
                         continue
                     result = results_lookup[atom_tuple]
@@ -404,7 +707,7 @@ def main():
                             "reference_fisher_std": global_std,
                             "role": (
                                 "target"
-                                if atom_tuple == target_tuple
+                                if environment_key == target_environment_key
                                 else "environment"
                             ),
                             "chain": result["chain"],
@@ -413,12 +716,17 @@ def main():
                             "seqid_icode": result["seqid_icode"],
                             "atom": result["atom"],
                             "element": details["element"],
+                            "symmetry_code": symmetry_code,
                             "distance_to_zn": distance,
                             "occupancy": details["occupancy"],
                             "b_factor": result["b_factor"],
                             "fisher_z": fisher_z,
                             "raw_correlation": float(np.tanh(fisher_z)),
                             "zeta_score": float(result["zeta_score"]),
+                            **{
+                                field_name: values[atom_tuple]
+                                for field_name, values in diagnostic_values.items()
+                            },
                         }
                     )
 
@@ -454,14 +762,71 @@ def main():
                 target_row = next(
                     row for row in current_rows if row["role"] == "target"
                 )
+                local_rows = [
+                    row for row in current_rows if row["role"] == "environment"
+                ]
+                local_b_values = np.array(
+                    [
+                        row["b_factor"]
+                        for row in local_rows
+                        if math.isfinite(row["b_factor"])
+                    ],
+                    dtype=float,
+                )
+                local_b_coverage = (
+                    len(local_b_values) / len(local_rows) if local_rows else math.nan
+                )
+                local_b_median = (
+                    float(np.median(local_b_values))
+                    if len(local_b_values)
+                    else math.nan
+                )
+                local_b_mad = (
+                    float(np.median(np.abs(local_b_values - local_b_median)))
+                    if len(local_b_values)
+                    else math.nan
+                )
+                local_b_difference = (
+                    float(target_row["b_factor"] - local_b_median)
+                    if math.isfinite(local_b_median)
+                    else math.nan
+                )
+                local_b_ratio = (
+                    float(target_row["b_factor"] / local_b_median)
+                    if math.isfinite(local_b_median) and local_b_median != 0
+                    else math.nan
+                )
+                local_b_robust_z = (
+                    float(local_b_difference / (1.4826 * local_b_mad))
+                    if len(local_b_values) >= 3
+                    and math.isfinite(local_b_mad)
+                    and local_b_mad > 0
+                    else math.nan
+                )
                 all_summary_rows.append(
                     {
                         "pdb_id": pdb_id,
                         "iqr_multiplier": iqr_multiplier,
+                        "target_chain": target_row["chain"],
+                        "target_residue": target_row["residue"],
+                        "target_seqid_num": target_row["seqid_num"],
+                        "target_seqid_icode": target_row["seqid_icode"],
+                        "target_atom": target_row["atom"],
                         "environment_count": len(current_rows),
+                        "reference_fisher_mean": global_mean,
+                        "reference_fisher_std": global_std,
                         "target_raw_correlation": target_row["raw_correlation"],
                         "target_fisher_z": target_row["fisher_z"],
                         "target_zeta": target_row["zeta_score"],
+                        "target_b_factor": target_row["b_factor"],
+                        "target_occupancy": target_row["occupancy"],
+                        "local_b_count": len(local_b_values),
+                        "local_b_coverage": local_b_coverage,
+                        "local_b_median": local_b_median,
+                        "local_b_difference": local_b_difference,
+                        "local_b_ratio": local_b_ratio,
+                        "local_b_mad": local_b_mad,
+                        "local_b_robust_z": local_b_robust_z,
                         "correlation_count": len(correlation_array),
                         "correlation_mean": np.mean(correlation_array),
                         "correlation_std": (
@@ -486,7 +851,10 @@ def main():
                 )
 
                 print(
-                    f"IQR {iqr_multiplier}: target correlation "
+                    f"IQR {iqr_multiplier}: target {target_row['chain']}:"
+                    f"{target_row['residue']} {target_row['seqid_num']}"
+                    f"{target_row['seqid_icode'].strip()} {target_row['atom']}, "
+                    "correlation "
                     f"{target_row['raw_correlation']:.4f}, target zeta "
                     f"{target_row['zeta_score']:.4f}"
                 )
@@ -511,6 +879,9 @@ def main():
             writer = csv.DictWriter(file, fieldnames=all_summary_rows[0].keys())
             writer.writeheader()
             writer.writerows(all_summary_rows)
+
+    if all_atom_rows and all_summary_rows:
+        make_plots(all_atom_rows, all_summary_rows)
 
     print(f"\nAtom statistics: {atom_output_path}")
     print(f"Summary statistics: {summary_output_path}")
