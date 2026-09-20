@@ -3,6 +3,7 @@
 import csv
 import math
 import os
+import sys
 
 import gemmi
 import matplotlib
@@ -11,15 +12,17 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from calculate_density_statistics import (
-    calculate_all_zeta_scores,
-    compute_fisher_z_field,
-)
-
-
 ROOT_DIRECTORY = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..")
 )
+SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
+if SOURCE_DIRECTORY not in sys.path:
+    sys.path.insert(0, SOURCE_DIRECTORY)
+
+from density.correlation import compute_fisher_z_field
+from density.scoring import calculate_all_zeta_scores
+
+
 CASE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "pdbs", "test", "6jqx")
 RESULTS_DIRECTORY = os.path.join(
     ROOT_DIRECTORY, "scripts", "tests", "results", "comparison"

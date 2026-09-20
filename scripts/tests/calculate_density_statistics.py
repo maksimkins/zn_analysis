@@ -3,6 +3,7 @@
 import csv
 import math
 import os
+import sys
 import urllib.error
 import urllib.request
 
@@ -13,12 +14,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import requests
-from scipy import ndimage
 
 
 ROOT_DIRECTORY = os.path.abspath(
     os.path.join(os.path.dirname(__file__), "..", "..")
 )
+SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
+if SOURCE_DIRECTORY not in sys.path:
+    sys.path.insert(0, SOURCE_DIRECTORY)
+
+from density.correlation import compute_fisher_z_field
+from density.scoring import calculate_all_zeta_scores
+
+
 TEST_DIRECTORY = os.path.join(ROOT_DIRECTORY, "pdbs", "test")
 RESULTS_DIRECTORY = os.path.join(ROOT_DIRECTORY, "scripts", "tests", "results")
 
@@ -61,116 +69,6 @@ IQR_MULTIPLIERS = [1.0, 1.5, 2.0, 3.0, 1_000_000.0]
 ENVIRONMENT_RADIUS = 4.0
 PRIMARY_IQR_MULTIPLIER = 1.5
 WRITE_DIAGNOSTIC_MAPS = False
-
-
-# Copied from 02_Computhing_Correlations.ipynb.
-def compute_fisher_z_field(rho1, rho2, sigmas_voxels):
-    rho1_64 = rho1.astype(np.float64)
-    rho2_64 = rho2.astype(np.float64)
-
-    pad_mode = "wrap"
-
-    M_rho1 = ndimage.gaussian_filter(
-        rho1_64, sigma=sigmas_voxels, mode=pad_mode, truncate=1.0
-    )
-    M_rho2 = ndimage.gaussian_filter(
-        rho2_64, sigma=sigmas_voxels, mode=pad_mode, truncate=1.0
-    )
-
-    M_rho1_rho2 = ndimage.gaussian_filter(
-        rho1_64 * rho2_64, sigma=sigmas_voxels, mode=pad_mode, truncate=1.0
-    )
-    M_rho1_sq = ndimage.gaussian_filter(
-        rho1_64**2, sigma=sigmas_voxels, mode=pad_mode, truncate=1.0
-    )
-    M_rho2_sq = ndimage.gaussian_filter(
-        rho2_64**2, sigma=sigmas_voxels, mode=pad_mode, truncate=1.0
-    )
-
-    numerator = M_rho1_rho2 - (M_rho1 * M_rho2)
-    var_rho1 = np.clip(M_rho1_sq - (M_rho1**2), 0, None)
-    var_rho2 = np.clip(M_rho2_sq - (M_rho2**2), 0, None)
-
-    denominator = np.sqrt(var_rho1 * var_rho2)
-
-    epsilon = 1e-10
-    raw_correlation = numerator / (denominator + epsilon)
-    raw_correlation = np.clip(raw_correlation, -0.9999, 0.9999)
-
-    fisher_z_field = np.arctanh(raw_correlation)
-
-    # The call site passes rho1=simulated and rho2=experimental.
-    diagnostic_fields = {
-        "simulated_local_mean": M_rho1.astype(np.float32),
-        "experimental_local_mean": M_rho2.astype(np.float32),
-        "simulated_local_variance": var_rho1.astype(np.float32),
-        "experimental_local_variance": var_rho2.astype(np.float32),
-        "local_covariance": numerator.astype(np.float32),
-        "pearson_denominator": denominator.astype(np.float32),
-    }
-
-    return fisher_z_field.astype(np.float32), diagnostic_fields
-
-
-# Copied from 03_Calculate_Z_Scores.ipynb.
-def calculate_all_zeta_scores(structure, corr_grid, iqr_multiplier=1.5):
-    baseline_candidates = []
-    all_results = []
-
-    for model in structure:
-        for cra in model.all():
-            res = cra.residue
-            atom = cra.atom
-
-            fisher_z = corr_grid.interpolate_value(atom.pos)
-
-            info = gemmi.find_tabulated_residue(res.name)
-            is_polymer = info.is_amino_acid() or info.is_nucleic_acid()
-
-            is_hydrogen = atom.element.name == "H" or atom.element.name == "D"
-
-            if is_polymer and not is_hydrogen:
-                baseline_candidates.append(
-                    {"fisher_z": fisher_z, "b_iso": atom.b_iso}
-                )
-
-            all_results.append(
-                {
-                    "chain": cra.chain.name,
-                    "residue": res.name,
-                    "seqid_num": res.seqid.num,
-                    "seqid_icode": res.seqid.icode,
-                    "atom": atom.name,
-                    "fisher_z_val": fisher_z,
-                    "b_factor": atom.b_iso,
-                    "occupancy": atom.occ,
-                }
-            )
-
-    b_factors = np.array([c["b_iso"] for c in baseline_candidates])
-    q1 = np.percentile(b_factors, 25)
-    q3 = np.percentile(b_factors, 75)
-    iqr = q3 - q1
-
-    lower_bound = q1 - (iqr_multiplier * iqr)
-    upper_bound = q3 + (iqr_multiplier * iqr)
-
-    filtered_fisher_z = [
-        c["fisher_z"]
-        for c in baseline_candidates
-        if lower_bound <= c["b_iso"] <= upper_bound
-    ]
-
-    global_array = np.array(filtered_fisher_z)
-    z_mean_global = np.mean(global_array)
-    z_std_global = np.std(global_array, ddof=1)
-
-    for result in all_results:
-        result["zeta_score"] = (
-            result["fisher_z_val"] - z_mean_global
-        ) / z_std_global
-
-    return z_mean_global, z_std_global, all_results, lower_bound, upper_bound
 
 
 def format_atom_identifier(row, include_b_and_occupancy=False):
