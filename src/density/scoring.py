@@ -1,11 +1,8 @@
-"""Atom-wise density scoring."""
-
 import gemmi
 import numpy as np
 
 
 def calculate_all_zeta_scores(structure, corr_grid, iqr_multiplier=1.5):
-    """Standardize atom Fisher-z values against a B-filtered polymer baseline."""
     baseline_candidates = []
     all_results = []
 
@@ -22,9 +19,7 @@ def calculate_all_zeta_scores(structure, corr_grid, iqr_multiplier=1.5):
             is_hydrogen = atom.element.name == "H" or atom.element.name == "D"
 
             if is_polymer and not is_hydrogen:
-                baseline_candidates.append(
-                    {"fisher_z": fisher_z, "b_iso": atom.b_iso}
-                )
+                baseline_candidates.append({"fisher_z": fisher_z, "b_iso": atom.b_iso})
 
             all_results.append(
                 {
