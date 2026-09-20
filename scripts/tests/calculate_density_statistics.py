@@ -24,6 +24,7 @@ if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
 from density.correlation import compute_fisher_z_field
+from density.io import read_mtz_map, write_ccp4_map
 from density.scoring import calculate_all_zeta_scores
 
 
@@ -380,13 +381,8 @@ def main():
 
         try:
             # Experimental map: copied from notebook 01.
-            mtz = gemmi.read_mtz_file(mtz_map_path)
-            grid = mtz.transform_f_phi_to_map("FWT", "PHWT", sample_rate=3.0)
-
-            out_map = gemmi.Ccp4Map()
-            out_map.grid = grid
-            out_map.update_ccp4_header()
-            out_map.write_ccp4_map(map_2fo_fc_path)
+            mtz, grid = read_mtz_map(mtz_map_path)
+            write_ccp4_map(grid, map_2fo_fc_path)
             print(f"Experimental map written: {map_2fo_fc_path}")
 
             # Raw artificial map: copied from notebook 01, no added blur/B-factor.
@@ -424,10 +420,7 @@ def main():
             dencalc.add_model_density_to_grid(structure[0])
             dencalc.grid.symmetrize_sum()
 
-            ccp4 = gemmi.Ccp4Map()
-            ccp4.grid = dencalc.grid
-            ccp4.update_ccp4_header()
-            ccp4.write_ccp4_map(simulated_map_path)
+            write_ccp4_map(dencalc.grid, simulated_map_path)
 
             map_check = gemmi.read_ccp4_map(simulated_map_path)
             assert exp_grid.shape == map_check.grid.shape, (

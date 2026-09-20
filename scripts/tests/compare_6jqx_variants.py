@@ -20,6 +20,7 @@ if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
 from density.correlation import compute_fisher_z_field
+from density.io import read_mtz_map
 from density.scoring import calculate_all_zeta_scores
 
 
@@ -164,10 +165,7 @@ def calculate_case(case_id, case):
             raise FileNotFoundError(path)
 
     structure = gemmi.read_structure(case["structure_path"])
-    mtz = gemmi.read_mtz_file(case["mtz_path"])
-    experimental_grid = mtz.transform_f_phi_to_map(
-        "FWT", "PHWT", sample_rate=3.0
-    )
+    mtz, experimental_grid = read_mtz_map(case["mtz_path"])
 
     density_calculator = gemmi.DensityCalculatorX()
     density_calculator.d_min = mtz.resolution_high()
