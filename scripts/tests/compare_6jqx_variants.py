@@ -20,7 +20,11 @@ if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
 from density.calculated import calculate_xray_density, calculate_xray_model_mask
-from density.correlation import compute_fisher_z_field, sample_density_at_atoms
+from density.correlation import (
+    calculate_voxel_sigmas,
+    compute_fisher_z_field,
+    sample_density_at_atoms,
+)
 from density.io import create_grid_from_array, read_mtz_map
 from density.neighborhood import find_environment
 from density.scoring import calculate_all_zeta_scores, calculate_local_b_statistics
@@ -101,12 +105,9 @@ def calculate_case(case_id, case):
 
     experimental_array = np.array(experimental_grid, copy=False)
     simulated_array = np.array(simulated_grid, copy=False)
-    sigma_angstroms = 1.5 * mtz.resolution_high()
-    spacing_u, spacing_v, spacing_w = experimental_grid.spacing
-    sigmas_voxels = (
-        sigma_angstroms / spacing_u,
-        sigma_angstroms / spacing_v,
-        sigma_angstroms / spacing_w,
+    sigmas_voxels = calculate_voxel_sigmas(
+        mtz.resolution_high(),
+        experimental_grid.spacing,
     )
 
     fisher_z_field, diagnostic_fields = compute_fisher_z_field(

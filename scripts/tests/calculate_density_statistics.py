@@ -24,7 +24,11 @@ if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
 from density.calculated import calculate_xray_density, calculate_xray_model_mask
-from density.correlation import compute_fisher_z_field, sample_density_at_atoms
+from density.correlation import (
+    calculate_voxel_sigmas,
+    compute_fisher_z_field,
+    sample_density_at_atoms,
+)
 from density.io import read_mtz_map, write_ccp4_map
 from density.neighborhood import find_environment
 from density.scoring import calculate_all_zeta_scores, calculate_local_b_statistics
@@ -434,12 +438,9 @@ def main():
             if np.isnan(resolution) or resolution <= 0:
                 resolution = 2.5
 
-            sigma_angstroms = 1.5 * resolution
-            spacing_u, spacing_v, spacing_w = exp_grid.spacing
-            sigmas_voxels = (
-                sigma_angstroms / spacing_u,
-                sigma_angstroms / spacing_v,
-                sigma_angstroms / spacing_w,
+            sigmas_voxels = calculate_voxel_sigmas(
+                resolution,
+                exp_grid.spacing,
             )
 
             fisher_z_field, diagnostic_fields = compute_fisher_z_field(

@@ -15,6 +15,21 @@ DensityArray = npt.NDArray[np.floating[Any]]
 Float32Array = npt.NDArray[np.float32]
 CorrelationDiagnostics = dict[str, Float32Array]
 DensitySamples = dict[AtomKey, float]
+VoxelSigmas = tuple[float, float, float]
+
+
+def calculate_voxel_sigmas(
+    resolution: float,
+    grid_spacing: Iterable[float],
+    sigma_multiplier: float = 1.5,
+) -> VoxelSigmas:
+    spacing_u, spacing_v, spacing_w = grid_spacing
+    sigma_angstroms = sigma_multiplier * resolution
+    return (
+        sigma_angstroms / spacing_u,
+        sigma_angstroms / spacing_v,
+        sigma_angstroms / spacing_w,
+    )
 
 
 def sample_density_at_atoms(
