@@ -13,7 +13,13 @@ from .neighborhood import AtomKey
 AtomScoreValue = Union[str, int, float]
 AtomScoreRow = dict[str, AtomScoreValue]
 AtomScoreLookup = dict[AtomKey, AtomScoreRow]
+ZetaReferenceResult = tuple[float, float, float, float]
 ZetaScoreResult = tuple[float, float, list[AtomScoreRow], float, float]
+
+
+class BaselineCandidate(TypedDict):
+    fisher_z: float
+    b_iso: float
 
 
 class LocalBStatistics(TypedDict):
@@ -40,6 +46,32 @@ def index_atom_scores(results: Iterable[AtomScoreRow]) -> AtomScoreLookup:
         ): result
         for result in results
     }
+
+
+def calculate_zeta_reference(
+    baseline_candidates: Sequence[BaselineCandidate],
+    iqr_multiplier: float = 1.5,
+) -> ZetaReferenceResult:
+    b_factors = np.array(
+        [candidate["b_iso"] for candidate in baseline_candidates]
+    )
+    q1 = np.percentile(b_factors, 25)
+    q3 = np.percentile(b_factors, 75)
+    iqr = q3 - q1
+
+    lower_bound = q1 - (iqr_multiplier * iqr)
+    upper_bound = q3 + (iqr_multiplier * iqr)
+
+    filtered_fisher_z = [
+        candidate["fisher_z"]
+        for candidate in baseline_candidates
+        if lower_bound <= candidate["b_iso"] <= upper_bound
+    ]
+
+    global_array = np.array(filtered_fisher_z)
+    z_mean_global = np.mean(global_array)
+    z_std_global = np.std(global_array, ddof=1)
+    return z_mean_global, z_std_global, lower_bound, upper_bound
 
 
 def calculate_local_b_statistics(
@@ -91,7 +123,7 @@ def calculate_all_zeta_scores(
     corr_grid: gemmi.FloatGrid,
     iqr_multiplier: float = 1.5,
 ) -> ZetaScoreResult:
-    baseline_candidates = []
+    baseline_candidates: list[BaselineCandidate] = []
     all_results = []
 
     for model in structure:
@@ -122,23 +154,9 @@ def calculate_all_zeta_scores(
                 }
             )
 
-    b_factors = np.array([c["b_iso"] for c in baseline_candidates])
-    q1 = np.percentile(b_factors, 25)
-    q3 = np.percentile(b_factors, 75)
-    iqr = q3 - q1
-
-    lower_bound = q1 - (iqr_multiplier * iqr)
-    upper_bound = q3 + (iqr_multiplier * iqr)
-
-    filtered_fisher_z = [
-        c["fisher_z"]
-        for c in baseline_candidates
-        if lower_bound <= c["b_iso"] <= upper_bound
-    ]
-
-    global_array = np.array(filtered_fisher_z)
-    z_mean_global = np.mean(global_array)
-    z_std_global = np.std(global_array, ddof=1)
+    z_mean_global, z_std_global, lower_bound, upper_bound = (
+        calculate_zeta_reference(baseline_candidates, iqr_multiplier)
+    )
 
     for result in all_results:
         result["zeta_score"] = (
