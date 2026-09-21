@@ -19,7 +19,7 @@ SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
 if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
-from density.calculated import calculate_xray_density
+from density.calculated import calculate_xray_density, calculate_xray_model_mask
 from density.correlation import compute_fisher_z_field
 from density.io import read_mtz_map
 from density.neighborhood import find_environment
@@ -124,17 +124,8 @@ def calculate_case(case_id, case):
         simulated_array, experimental_array, sigmas_voxels
     )
 
-    solvent_grid = gemmi.FloatGrid(
-        experimental_grid.nu, experimental_grid.nv, experimental_grid.nw
-    )
-    solvent_grid.set_unit_cell(experimental_grid.unit_cell)
-    solvent_grid.spacegroup = experimental_grid.spacegroup
-    masker = gemmi.SolventMasker(gemmi.AtomicRadiiSet.Refmac)
-    masker.put_mask_on_float_grid(solvent_grid, structure[0])
-    solvent_grid.symmetrize_max()
-    solvent_mask_array = np.array(solvent_grid, copy=False)
-    solvent_mask_array[:] = 1.0 - solvent_mask_array
-    fisher_z_field[solvent_mask_array < 0.5] = 0.0
+    model_mask = calculate_xray_model_mask(structure, experimental_grid)
+    fisher_z_field[model_mask < 0.5] = 0.0
 
     environment, target_environment_key, atom_details = find_environment(
         structure,
