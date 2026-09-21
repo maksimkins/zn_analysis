@@ -1,14 +1,18 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 import math
-from typing import Sequence, TypedDict, Union
+from typing import Sequence, TypedDict, Union, cast
 
 import gemmi
 import numpy as np
 
+from .neighborhood import AtomKey
+
 
 AtomScoreValue = Union[str, int, float]
 AtomScoreRow = dict[str, AtomScoreValue]
+AtomScoreLookup = dict[AtomKey, AtomScoreRow]
 ZetaScoreResult = tuple[float, float, list[AtomScoreRow], float, float]
 
 
@@ -20,6 +24,22 @@ class LocalBStatistics(TypedDict):
     ratio: float
     mad: float
     robust_z: float
+
+
+def index_atom_scores(results: Iterable[AtomScoreRow]) -> AtomScoreLookup:
+    return {
+        cast(
+            AtomKey,
+            (
+                result["chain"],
+                result["residue"],
+                result["seqid_num"],
+                result["seqid_icode"],
+                result["atom"],
+            ),
+        ): result
+        for result in results
+    }
 
 
 def calculate_local_b_statistics(

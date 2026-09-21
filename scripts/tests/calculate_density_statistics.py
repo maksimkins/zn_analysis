@@ -31,7 +31,11 @@ from density.correlation import (
 )
 from density.io import read_mtz_map, write_ccp4_map
 from density.neighborhood import find_environment
-from density.scoring import calculate_all_zeta_scores, calculate_local_b_statistics
+from density.scoring import (
+    calculate_all_zeta_scores,
+    calculate_local_b_statistics,
+    index_atom_scores,
+)
 
 
 TEST_DIRECTORY = os.path.join(ROOT_DIRECTORY, "pdbs", "test")
@@ -499,16 +503,7 @@ def main():
                         structure, corr_grid, iqr_multiplier=iqr_multiplier
                     )
                 )
-                results_lookup = {
-                    (
-                        result["chain"],
-                        result["residue"],
-                        result["seqid_num"],
-                        result["seqid_icode"],
-                        result["atom"],
-                    ): result
-                    for result in results
-                }
+                results_lookup = index_atom_scores(results)
 
                 current_rows = []
                 for environment_key, distance in environment.items():

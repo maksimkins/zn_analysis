@@ -27,7 +27,11 @@ from density.correlation import (
 )
 from density.io import create_grid_from_array, read_mtz_map
 from density.neighborhood import find_environment
-from density.scoring import calculate_all_zeta_scores, calculate_local_b_statistics
+from density.scoring import (
+    calculate_all_zeta_scores,
+    calculate_local_b_statistics,
+    index_atom_scores,
+)
 
 
 CASE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "pdbs", "test", "6jqx")
@@ -137,16 +141,7 @@ def calculate_case(case_id, case):
     global_mean, global_std, results, b_min, b_max = calculate_all_zeta_scores(
         structure, fisher_z_grid, iqr_multiplier=IQR_MULTIPLIER
     )
-    results_lookup = {
-        (
-            result["chain"],
-            result["residue"],
-            result["seqid_num"],
-            result["seqid_icode"],
-            result["atom"],
-        ): result
-        for result in results
-    }
+    results_lookup = index_atom_scores(results)
 
     atom_rows = []
     for environment_key, distance in environment.items():
