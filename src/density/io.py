@@ -1,6 +1,13 @@
 from __future__ import annotations
 
+from typing import Any
+
 import gemmi
+import numpy as np
+import numpy.typing as npt
+
+
+DensityArray = npt.NDArray[np.floating[Any]]
 
 
 def read_mtz_map(
@@ -16,6 +23,22 @@ def read_mtz_map(
         sample_rate=sample_rate,
     )
     return mtz, grid
+
+
+def create_grid_from_array(
+    field: DensityArray,
+    reference_grid: gemmi.FloatGrid,
+) -> gemmi.FloatGrid:
+    grid = gemmi.FloatGrid(
+        reference_grid.nu,
+        reference_grid.nv,
+        reference_grid.nw,
+    )
+    grid.set_unit_cell(reference_grid.unit_cell)
+    grid.spacegroup = reference_grid.spacegroup
+    grid_array = np.array(grid, copy=False)
+    grid_array[:] = field
+    return grid
 
 
 def write_ccp4_map(grid: gemmi.FloatGrid, path: str) -> None:

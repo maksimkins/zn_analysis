@@ -21,7 +21,7 @@ if SOURCE_DIRECTORY not in sys.path:
 
 from density.calculated import calculate_xray_density, calculate_xray_model_mask
 from density.correlation import compute_fisher_z_field
-from density.io import read_mtz_map
+from density.io import create_grid_from_array, read_mtz_map
 from density.neighborhood import find_environment
 from density.scoring import calculate_all_zeta_scores, calculate_local_b_statistics
 
@@ -65,17 +65,6 @@ CASES = {
         "target": ("E", "MG", 1, " ", "MG"),
     },
 }
-
-
-def make_grid(field, reference_grid):
-    grid = gemmi.FloatGrid(
-        reference_grid.nu, reference_grid.nv, reference_grid.nw
-    )
-    grid.set_unit_cell(reference_grid.unit_cell)
-    grid.spacegroup = reference_grid.spacegroup
-    grid_array = np.array(grid, copy=False)
-    grid_array[:] = field
-    return grid
 
 
 def format_atom_identifier(row, include_details=False):
@@ -136,7 +125,7 @@ def calculate_case(case_id, case):
 
     diagnostic_values = {}
     for field_name, field in diagnostic_fields.items():
-        field_grid = make_grid(field, experimental_grid)
+        field_grid = create_grid_from_array(field, experimental_grid)
         diagnostic_values[field_name] = {
             atom_tuple: float(
                 field_grid.interpolate_value(atom_details[atom_tuple]["position"])
@@ -144,7 +133,7 @@ def calculate_case(case_id, case):
             for atom_tuple in local_atom_tuples
         }
 
-    fisher_z_grid = make_grid(fisher_z_field, experimental_grid)
+    fisher_z_grid = create_grid_from_array(fisher_z_field, experimental_grid)
     global_mean, global_std, results, b_min, b_max = calculate_all_zeta_scores(
         structure, fisher_z_grid, iqr_multiplier=IQR_MULTIPLIER
     )
