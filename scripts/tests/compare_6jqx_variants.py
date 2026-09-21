@@ -19,6 +19,7 @@ SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
 if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
+from density.calculated import calculate_xray_density
 from density.correlation import compute_fisher_z_field
 from density.io import read_mtz_map
 from density.scoring import calculate_all_zeta_scores
@@ -167,17 +168,9 @@ def calculate_case(case_id, case):
     structure = gemmi.read_structure(case["structure_path"])
     mtz, experimental_grid = read_mtz_map(case["mtz_path"])
 
-    density_calculator = gemmi.DensityCalculatorX()
-    density_calculator.d_min = mtz.resolution_high()
-    density_calculator.grid.set_size(
-        experimental_grid.nu, experimental_grid.nv, experimental_grid.nw
+    simulated_grid = calculate_xray_density(
+        structure[0], experimental_grid, mtz.resolution_high()
     )
-    density_calculator.grid.set_unit_cell(experimental_grid.unit_cell)
-    density_calculator.grid.spacegroup = experimental_grid.spacegroup
-    density_calculator.grid.fill(0.0)
-    density_calculator.add_model_density_to_grid(structure[0])
-    density_calculator.grid.symmetrize_sum()
-    simulated_grid = density_calculator.grid
 
     experimental_array = np.array(experimental_grid, copy=False)
     simulated_array = np.array(simulated_grid, copy=False)

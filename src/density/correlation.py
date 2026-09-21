@@ -1,8 +1,22 @@
+from __future__ import annotations
+
+from typing import Any
+
 import numpy as np
+import numpy.typing as npt
 from scipy import ndimage
 
 
-def compute_fisher_z_field(rho1, rho2, sigmas_voxels):
+DensityArray = npt.NDArray[np.floating[Any]]
+Float32Array = npt.NDArray[np.float32]
+CorrelationDiagnostics = dict[str, Float32Array]
+
+
+def compute_fisher_z_field(
+    rho1: DensityArray,
+    rho2: DensityArray,
+    sigmas_voxels: tuple[float, float, float],
+) -> tuple[Float32Array, CorrelationDiagnostics]:
     rho1_64 = rho1.astype(np.float64)
     rho2_64 = rho2.astype(np.float64)
 
@@ -27,7 +41,7 @@ def compute_fisher_z_field(rho1, rho2, sigmas_voxels):
 
     fisher_z_field = np.arctanh(raw_correlation)
 
-    diagnostic_fields = {
+    diagnostic_fields: CorrelationDiagnostics = {
         "simulated_local_mean": M_rho1.astype(np.float32),
         "experimental_local_mean": M_rho2.astype(np.float32),
         "simulated_local_variance": var_rho1.astype(np.float32),

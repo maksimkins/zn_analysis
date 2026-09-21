@@ -1,8 +1,21 @@
+from __future__ import annotations
+
+from typing import Union
+
 import gemmi
 import numpy as np
 
 
-def calculate_all_zeta_scores(structure, corr_grid, iqr_multiplier=1.5):
+AtomScoreValue = Union[str, int, float]
+AtomScoreRow = dict[str, AtomScoreValue]
+ZetaScoreResult = tuple[float, float, list[AtomScoreRow], float, float]
+
+
+def calculate_all_zeta_scores(
+    structure: gemmi.Structure,
+    corr_grid: gemmi.FloatGrid,
+    iqr_multiplier: float = 1.5,
+) -> ZetaScoreResult:
     baseline_candidates = []
     all_results = []
 

@@ -23,6 +23,7 @@ SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
 if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
+from density.calculated import calculate_xray_density
 from density.correlation import compute_fisher_z_field
 from density.io import read_mtz_map, write_ccp4_map
 from density.scoring import calculate_all_zeta_scores
@@ -390,37 +391,30 @@ def main():
             experimental_map = gemmi.read_ccp4_map(map_2fo_fc_path)
             exp_grid = experimental_map.grid
 
-            dencalc = gemmi.DensityCalculatorX()
-
             d_min = structure.resolution
             if np.isnan(d_min) or d_min <= 0:
                 print("Warning: Resolution not found in PDB. Defaulting to 2.5 A")
                 d_min = 2.5
-            dencalc.d_min = d_min
 
-            dencalc.grid.set_size(exp_grid.nu, exp_grid.nv, exp_grid.nw)
-            dencalc.grid.set_unit_cell(exp_grid.unit_cell)
-            dencalc.grid.spacegroup = exp_grid.spacegroup
-            dencalc.grid.fill(0.0)
+            simulated_grid = calculate_xray_density(
+                structure[0], exp_grid, d_min
+            )
 
-            assert exp_grid.shape == dencalc.grid.shape, (
-                f"Shape mismatch! Exp: {exp_grid.shape}, Sim: {dencalc.grid.shape}"
+            assert exp_grid.shape == simulated_grid.shape, (
+                f"Shape mismatch! Exp: {exp_grid.shape}, Sim: {simulated_grid.shape}"
             )
             assert (
-                exp_grid.unit_cell.parameters == dencalc.grid.unit_cell.parameters
+                exp_grid.unit_cell.parameters == simulated_grid.unit_cell.parameters
             ), "Unit cell parameters do not match!"
             assert (
-                exp_grid.spacegroup == dencalc.grid.spacegroup
+                exp_grid.spacegroup == simulated_grid.spacegroup
             ), "Space groups do not match!"
             print(
-                f"Alignment Verified. Grid shape {dencalc.grid.shape} is ready "
+                f"Alignment Verified. Grid shape {simulated_grid.shape} is ready "
                 "for element-wise multiplication."
             )
 
-            dencalc.add_model_density_to_grid(structure[0])
-            dencalc.grid.symmetrize_sum()
-
-            write_ccp4_map(dencalc.grid, simulated_map_path)
+            write_ccp4_map(simulated_grid, simulated_map_path)
 
             map_check = gemmi.read_ccp4_map(simulated_map_path)
             assert exp_grid.shape == map_check.grid.shape, (
