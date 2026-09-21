@@ -26,6 +26,7 @@ if SOURCE_DIRECTORY not in sys.path:
 from density.calculated import calculate_xray_density
 from density.correlation import compute_fisher_z_field
 from density.io import read_mtz_map, write_ccp4_map
+from density.neighborhood import find_environment
 from density.scoring import calculate_all_zeta_scores
 
 
@@ -472,65 +473,11 @@ def main():
                 test_case["target_atom"],
             )
 
-            target_position = None
-            atom_details = {}
-            for cra in structure[0].all():
-                atom_tuple = (
-                    cra.chain.name,
-                    cra.residue.name,
-                    cra.residue.seqid.num,
-                    cra.residue.seqid.icode,
-                    cra.atom.name,
-                )
-                atom_details[atom_tuple] = {
-                    "element": cra.atom.element.name,
-                    "occupancy": cra.atom.occ,
-                    "position": cra.atom.pos,
-                }
-                if atom_tuple == target_tuple:
-                    target_position = cra.atom.pos
-
-            if target_position is None:
-                raise ValueError(f"Target atom not found: {target_tuple}")
-
-            search = gemmi.NeighborSearch(
-                structure[0], structure.cell, ENVIRONMENT_RADIUS
+            environment, target_environment_key, atom_details = find_environment(
+                structure,
+                target_tuple,
+                ENVIRONMENT_RADIUS,
             )
-            # Keep waters/ligands locally; exclude only H/D. The zeta reference
-            # population remains polymer-only in calculate_all_zeta_scores().
-            search.populate(include_h=False)
-            nearby_marks = search.find_atoms(
-                target_position, "\0", radius=ENVIRONMENT_RADIUS
-            )
-
-            environment = {}
-            for mark in nearby_marks:
-                cra = mark.to_cra(structure[0])
-                atom_tuple = (
-                    cra.chain.name,
-                    cra.residue.name,
-                    cra.residue.seqid.num,
-                    cra.residue.seqid.icode,
-                    cra.atom.name,
-                )
-                nearest_image = structure.cell.find_nearest_pbc_image(
-                    target_position, cra.atom.pos, mark.image_idx
-                )
-                distance = nearest_image.dist()
-                symmetry_code = nearest_image.symmetry_code()
-                if distance > ENVIRONMENT_RADIUS + 1e-3:
-                    raise ValueError(
-                        f"Neighbor-search distance {distance:.3f} A exceeds "
-                        f"the {ENVIRONMENT_RADIUS:.1f} A radius for {atom_tuple}"
-                    )
-                environment_key = atom_tuple + (symmetry_code,)
-                if (
-                    environment_key not in environment
-                    or distance < environment[environment_key]
-                ):
-                    environment[environment_key] = distance
-            target_environment_key = target_tuple + ("1_555",)
-            environment[target_environment_key] = 0.0
 
             diagnostic_values = {}
             for field_name, field_values in diagnostic_fields.items():

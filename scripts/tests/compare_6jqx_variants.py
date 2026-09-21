@@ -22,6 +22,7 @@ if SOURCE_DIRECTORY not in sys.path:
 from density.calculated import calculate_xray_density
 from density.correlation import compute_fisher_z_field
 from density.io import read_mtz_map
+from density.neighborhood import find_environment
 from density.scoring import calculate_all_zeta_scores
 
 
@@ -96,69 +97,6 @@ def format_atom_identifier(row, include_details=False):
     return label
 
 
-def find_environment(structure, target_tuple):
-    target_position = None
-    atom_details = {}
-
-    for cra in structure[0].all():
-        atom_tuple = (
-            cra.chain.name,
-            cra.residue.name,
-            cra.residue.seqid.num,
-            cra.residue.seqid.icode,
-            cra.atom.name,
-        )
-        atom_details[atom_tuple] = {
-            "element": cra.atom.element.name,
-            "occupancy": cra.atom.occ,
-            "position": cra.atom.pos,
-        }
-        if atom_tuple == target_tuple:
-            target_position = cra.atom.pos
-
-    if target_position is None:
-        raise ValueError(f"Target atom not found: {target_tuple}")
-
-    search = gemmi.NeighborSearch(
-        structure[0], structure.cell, ENVIRONMENT_RADIUS
-    )
-    # Waters and ligands stay in the local environment. Only H/D are excluded.
-    search.populate(include_h=False)
-    nearby_marks = search.find_atoms(
-        target_position, "\0", radius=ENVIRONMENT_RADIUS
-    )
-
-    environment = {}
-    for mark in nearby_marks:
-        cra = mark.to_cra(structure[0])
-        atom_tuple = (
-            cra.chain.name,
-            cra.residue.name,
-            cra.residue.seqid.num,
-            cra.residue.seqid.icode,
-            cra.atom.name,
-        )
-        nearest_image = structure.cell.find_nearest_pbc_image(
-            target_position, cra.atom.pos, mark.image_idx
-        )
-        distance = nearest_image.dist()
-        if distance > ENVIRONMENT_RADIUS + 1e-3:
-            raise ValueError(
-                f"Neighbor distance {distance:.3f} A exceeds "
-                f"{ENVIRONMENT_RADIUS:.1f} A for {atom_tuple}"
-            )
-        environment_key = atom_tuple + (nearest_image.symmetry_code(),)
-        if (
-            environment_key not in environment
-            or distance < environment[environment_key]
-        ):
-            environment[environment_key] = distance
-
-    target_environment_key = target_tuple + ("1_555",)
-    environment[target_environment_key] = 0.0
-    return environment, target_environment_key, atom_details
-
-
 def calculate_case(case_id, case):
     print(f"\n===== {case['label']} =====")
     for path in (case["structure_path"], case["mtz_path"]):
@@ -199,7 +137,9 @@ def calculate_case(case_id, case):
     fisher_z_field[solvent_mask_array < 0.5] = 0.0
 
     environment, target_environment_key, atom_details = find_environment(
-        structure, case["target"]
+        structure,
+        case["target"],
+        ENVIRONMENT_RADIUS,
     )
     local_atom_tuples = {key[:5] for key in environment}
 
