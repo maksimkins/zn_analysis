@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import Union
+import math
+from typing import Sequence, TypedDict, Union
 
 import gemmi
 import numpy as np
@@ -9,6 +10,60 @@ import numpy as np
 AtomScoreValue = Union[str, int, float]
 AtomScoreRow = dict[str, AtomScoreValue]
 ZetaScoreResult = tuple[float, float, list[AtomScoreRow], float, float]
+
+
+class LocalBStatistics(TypedDict):
+    count: int
+    coverage: float
+    median: float
+    difference: float
+    ratio: float
+    mad: float
+    robust_z: float
+
+
+def calculate_local_b_statistics(
+    target_b_factor: float,
+    environment_b_factors: Sequence[float],
+) -> LocalBStatistics:
+    valid_values = np.array(
+        [value for value in environment_b_factors if math.isfinite(value)],
+        dtype=float,
+    )
+    total_count = len(environment_b_factors)
+    count = len(valid_values)
+    coverage = count / total_count if total_count else math.nan
+    median = float(np.median(valid_values)) if count else math.nan
+    mad = (
+        float(np.median(np.abs(valid_values - median)))
+        if count
+        else math.nan
+    )
+    difference = (
+        float(target_b_factor - median)
+        if math.isfinite(median)
+        else math.nan
+    )
+    ratio = (
+        float(target_b_factor / median)
+        if math.isfinite(median) and median != 0
+        else math.nan
+    )
+    robust_z = (
+        float(difference / (1.4826 * mad))
+        if count >= 3 and math.isfinite(mad) and mad > 0
+        else math.nan
+    )
+
+    return {
+        "count": count,
+        "coverage": coverage,
+        "median": median,
+        "difference": difference,
+        "ratio": ratio,
+        "mad": mad,
+        "robust_z": robust_z,
+    }
 
 
 def calculate_all_zeta_scores(

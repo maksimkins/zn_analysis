@@ -23,7 +23,7 @@ from density.calculated import calculate_xray_density
 from density.correlation import compute_fisher_z_field
 from density.io import read_mtz_map
 from density.neighborhood import find_environment
-from density.scoring import calculate_all_zeta_scores
+from density.scoring import calculate_all_zeta_scores, calculate_local_b_statistics
 
 
 CASE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "pdbs", "test", "6jqx")
@@ -213,31 +213,9 @@ def calculate_case(case_id, case):
 
     target_row = next(row for row in atom_rows if row["role"] == "target")
     local_rows = [row for row in atom_rows if row["role"] == "environment"]
-    local_b_values = np.array(
-        [
-            row["b_factor"]
-            for row in local_rows
-            if math.isfinite(row["b_factor"])
-        ],
-        dtype=float,
-    )
-    local_b_median = (
-        float(np.median(local_b_values)) if len(local_b_values) else math.nan
-    )
-    local_b_mad = (
-        float(np.median(np.abs(local_b_values - local_b_median)))
-        if len(local_b_values)
-        else math.nan
-    )
-    target_b_difference = (
-        float(target_row["b_factor"] - local_b_median)
-        if math.isfinite(local_b_median)
-        else math.nan
-    )
-    target_b_robust_z = (
-        float(target_b_difference / (1.4826 * local_b_mad))
-        if len(local_b_values) >= 3 and local_b_mad > 0
-        else math.nan
+    local_b_statistics = calculate_local_b_statistics(
+        float(target_row["b_factor"]),
+        [float(row["b_factor"]) for row in local_rows],
     )
 
     summary_row = {
@@ -274,14 +252,12 @@ def calculate_case(case_id, case):
             "simulated_local_variance"
         ],
         "environment_count": len(local_rows),
-        "local_b_count": len(local_b_values),
-        "local_b_coverage": (
-            len(local_b_values) / len(local_rows) if local_rows else math.nan
-        ),
-        "local_b_median": local_b_median,
-        "target_b_difference_from_local_median": target_b_difference,
-        "local_b_mad": local_b_mad,
-        "target_b_robust_z": target_b_robust_z,
+        "local_b_count": local_b_statistics["count"],
+        "local_b_coverage": local_b_statistics["coverage"],
+        "local_b_median": local_b_statistics["median"],
+        "target_b_difference_from_local_median": local_b_statistics["difference"],
+        "local_b_mad": local_b_statistics["mad"],
+        "target_b_robust_z": local_b_statistics["robust_z"],
     }
 
     print(
