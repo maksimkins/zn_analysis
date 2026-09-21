@@ -1,15 +1,34 @@
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
 from typing import Any
 
+import gemmi
 import numpy as np
 import numpy.typing as npt
 from scipy import ndimage
+
+from .neighborhood import AtomDetails, AtomKey
 
 
 DensityArray = npt.NDArray[np.floating[Any]]
 Float32Array = npt.NDArray[np.float32]
 CorrelationDiagnostics = dict[str, Float32Array]
+DensitySamples = dict[AtomKey, float]
+
+
+def sample_density_at_atoms(
+    grid: gemmi.FloatGrid,
+    atom_details: Mapping[AtomKey, AtomDetails],
+    atom_keys: Iterable[AtomKey] | None = None,
+) -> DensitySamples:
+    selected_keys = atom_details.keys() if atom_keys is None else atom_keys
+    return {
+        atom_key: float(
+            grid.interpolate_value(atom_details[atom_key]["position"])
+        )
+        for atom_key in selected_keys
+    }
 
 
 def compute_fisher_z_field(

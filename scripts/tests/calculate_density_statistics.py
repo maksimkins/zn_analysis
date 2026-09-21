@@ -24,7 +24,7 @@ if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
 from density.calculated import calculate_xray_density, calculate_xray_model_mask
-from density.correlation import compute_fisher_z_field
+from density.correlation import compute_fisher_z_field, sample_density_at_atoms
 from density.io import read_mtz_map, write_ccp4_map
 from density.neighborhood import find_environment
 from density.scoring import calculate_all_zeta_scores, calculate_local_b_statistics
@@ -477,12 +477,10 @@ def main():
                 diagnostic_array[:] = field_values
                 diagnostic_map.update_ccp4_header(2, True)
 
-                diagnostic_values[field_name] = {
-                    atom_tuple: float(
-                        diagnostic_map.grid.interpolate_value(details["position"])
-                    )
-                    for atom_tuple, details in atom_details.items()
-                }
+                diagnostic_values[field_name] = sample_density_at_atoms(
+                    diagnostic_map.grid,
+                    atom_details,
+                )
 
                 if WRITE_DIAGNOSTIC_MAPS:
                     diagnostic_map_path = os.path.join(
