@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from collections.abc import Iterable, Mapping
 from typing import Any
 
@@ -55,7 +53,6 @@ def compute_fisher_z_field(
     rho2_64 = rho2.astype(np.float64)
 
     pad_mode = "wrap"
-
     M_rho1 = ndimage.gaussian_filter(rho1_64, sigma=sigmas_voxels, mode=pad_mode, truncate=1.0)
     M_rho2 = ndimage.gaussian_filter(rho2_64, sigma=sigmas_voxels, mode=pad_mode, truncate=1.0)
 

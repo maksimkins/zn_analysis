@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from collections.abc import Iterable
 import math
 from typing import Sequence, TypedDict, Union, cast
@@ -33,6 +31,7 @@ class LocalBStatistics(TypedDict):
 
 
 def index_atom_scores(results: Iterable[AtomScoreRow]) -> AtomScoreLookup:
+    """Index score rows by chain, residue, sequence ID, insertion code, atom."""
     return {
         cast(
             AtomKey,

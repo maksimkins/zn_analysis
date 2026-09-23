@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from collections.abc import Iterable, Mapping
 import math
 from typing import Any
@@ -17,6 +15,8 @@ Float32Array = npt.NDArray[np.float32]
 DensitySamples = dict[AtomKey, float]
 LocalMomentSamples = dict[str, DensitySamples]
 
+# done the regid spherical calculations,
+# might be change to compute stats using Gaussian kernel instead
 
 def _create_spherical_kernel(
     grid: gemmi.FloatGrid,
