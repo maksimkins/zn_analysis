@@ -23,18 +23,22 @@ SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
 if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
-from density.calculated import calculate_xray_density, calculate_xray_model_mask
 from density.correlation import (
     calculate_voxel_sigmas,
     compute_fisher_z_field,
-    sample_density_at_atoms,
 )
-from density.io import read_mtz_map, write_ccp4_map
 from density.neighborhood import find_environment
+from density.sampling import sample_density_at_atoms
 from density.scoring import (
     calculate_all_zeta_scores,
     calculate_local_b_statistics,
     index_atom_scores,
+)
+from density.xray import (
+    calculate_xray_density,
+    calculate_xray_model_mask,
+    read_mtz_map,
+    write_ccp4_map,
 )
 
 
@@ -119,7 +123,7 @@ def make_plots(all_atom_rows, all_summary_rows):
     if not available_pdb_ids:
         return
 
-    figure, axes = plt.subplots(2, 2, figsize=(24, 17), squeeze=False)
+    figure, axes = plt.subplots(2, 2, figsize=(24, 17), squeeze=False, sharex=True)
     for axis, pdb_id in zip(axes.flat, available_pdb_ids):
         rows = sorted(
             [row for row in primary_rows if row["pdb_id"] == pdb_id],
@@ -145,6 +149,7 @@ def make_plots(all_atom_rows, all_summary_rows):
         axis.axvline(-3, color="crimson", linestyle="--", linewidth=1)
         axis.set_title(f"{pdb_id.upper()} | 4 A around target")
         axis.set_xlabel("Zeta score")
+        axis.tick_params(axis="x", labelbottom=True)
         axis.invert_yaxis()
     for axis in list(axes.flat)[len(available_pdb_ids) :]:
         axis.set_visible(False)
@@ -187,7 +192,9 @@ def make_plots(all_atom_rows, all_summary_rows):
     )
     plt.close(figure)
 
-    figure, axes = plt.subplots(2, 2, figsize=(20, 16), squeeze=False)
+    figure, axes = plt.subplots(
+        2, 2, figsize=(20, 16), squeeze=False, sharex=True, sharey=True
+    )
     for axis, pdb_id in zip(axes.flat, available_pdb_ids):
         rows = [row for row in primary_rows if row["pdb_id"] == pdb_id]
         for row in rows:
@@ -210,7 +217,11 @@ def make_plots(all_atom_rows, all_summary_rows):
         axis.set_title(pdb_id.upper())
         axis.set_xlabel("Experimental local variance (raw map units^2)")
         axis.set_ylabel("Atomic B-factor (A^2)")
+        axis.tick_params(axis="x", labelbottom=True)
+        axis.tick_params(axis="y", labelleft=True)
         axis.grid(alpha=0.25)
+    axes[0, 0].set_xlim(left=0)
+    axes[0, 0].set_ylim(bottom=0)
     for axis in list(axes.flat)[len(available_pdb_ids) :]:
         axis.set_visible(False)
     figure.suptitle("B-factor versus raw experimental local variance")
@@ -223,7 +234,8 @@ def make_plots(all_atom_rows, all_summary_rows):
     plt.close(figure)
 
     figure, axes = plt.subplots(
-        len(available_pdb_ids), 2, figsize=(24, 6 * len(available_pdb_ids)), squeeze=False
+        len(available_pdb_ids), 2, figsize=(24, 6 * len(available_pdb_ids)),
+        squeeze=False, sharex="col"
     )
     for row_index, pdb_id in enumerate(available_pdb_ids):
         rows = sorted(
@@ -266,6 +278,7 @@ def make_plots(all_atom_rows, all_summary_rows):
             axis.invert_yaxis()
             axis.set_title(f"{pdb_id.upper()} | {title}")
             axis.set_xlabel("Raw map units" if column_index == 0 else "Raw map units^2")
+            axis.tick_params(axis="x", labelbottom=True)
             axis.legend()
     figure.suptitle("Experimental and simulated local density moments")
     figure.tight_layout()
@@ -451,7 +464,7 @@ def main():
                 simulated_array, experimental_array, sigmas_voxels
             )
 
-            model_mask = calculate_xray_model_mask(structure, exp_grid)
+            model_mask = calculate_xray_model_mask(structure[0], exp_grid)
             fisher_z_field[model_mask < 0.5] = 0.0
 
             fisher_z_map = gemmi.read_ccp4_map(map_2fo_fc_path)
@@ -532,10 +545,10 @@ def main():
                             "seqid_num": result["seqid_num"],
                             "seqid_icode": result["seqid_icode"],
                             "atom": result["atom"],
-                            "element": details["element"],
+                            "element": details.element.name,
                             "symmetry_code": symmetry_code,
                             "distance_to_zn": distance,
-                            "occupancy": details["occupancy"],
+                            "occupancy": details.occ,
                             "b_factor": result["b_factor"],
                             "fisher_z": fisher_z,
                             "raw_correlation": float(np.tanh(fisher_z)),

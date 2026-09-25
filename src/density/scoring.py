@@ -1,37 +1,17 @@
 from collections.abc import Iterable
 import math
-from typing import Sequence, TypedDict, Union, cast
+from typing import Sequence, cast
 
 import gemmi
 import numpy as np
 
 from .neighborhood import AtomKey
+from .sampling import sample_density_at_position
 
 
-AtomScoreValue = Union[str, int, float]
-AtomScoreRow = dict[str, AtomScoreValue]
-AtomScoreLookup = dict[AtomKey, AtomScoreRow]
-ZetaReferenceResult = tuple[float, float, float, float]
-ZetaScoreResult = tuple[float, float, list[AtomScoreRow], float, float]
-
-
-class BaselineCandidate(TypedDict):
-    fisher_z: float
-    b_iso: float
-
-
-class LocalBStatistics(TypedDict):
-    count: int
-    coverage: float
-    median: float
-    difference: float
-    ratio: float
-    mad: float
-    robust_z: float
-
-
-def index_atom_scores(results: Iterable[AtomScoreRow]) -> AtomScoreLookup:
-    """Index score rows by chain, residue, sequence ID, insertion code, atom."""
+def index_atom_scores(
+    results: Iterable[dict[str, str | int | float]],
+) -> dict[AtomKey, dict[str, str | int | float]]:
     return {
         cast(
             AtomKey,
@@ -48,12 +28,16 @@ def index_atom_scores(results: Iterable[AtomScoreRow]) -> AtomScoreLookup:
 
 
 def calculate_zeta_reference(
-    baseline_candidates: Sequence[BaselineCandidate],
+    baseline_candidates: Sequence[dict[str, float]],
     iqr_multiplier: float = 1.5,
-) -> ZetaReferenceResult:
-    b_factors = np.array(
-        [candidate["b_iso"] for candidate in baseline_candidates]
-    )
+) -> tuple[float, float, float, float]:
+    valid_candidates = [
+        candidate for candidate in baseline_candidates
+        if math.isfinite(candidate["b_iso"]) and math.isfinite(candidate["fisher_z"])
+    ]
+    if not valid_candidates:
+        return math.nan, math.nan, math.nan, math.nan
+    b_factors = np.array([candidate["b_iso"] for candidate in valid_candidates])
     q1 = np.percentile(b_factors, 25)
     q3 = np.percentile(b_factors, 75)
     iqr = q3 - q1
@@ -63,20 +47,20 @@ def calculate_zeta_reference(
 
     filtered_fisher_z = [
         candidate["fisher_z"]
-        for candidate in baseline_candidates
+        for candidate in valid_candidates
         if lower_bound <= candidate["b_iso"] <= upper_bound
     ]
 
     global_array = np.array(filtered_fisher_z)
-    z_mean_global = np.mean(global_array)
-    z_std_global = np.std(global_array, ddof=1)
+    z_mean_global = float(np.mean(global_array)) if len(global_array) else math.nan
+    z_std_global = float(np.std(global_array, ddof=1)) if len(global_array) > 1 else math.nan
     return z_mean_global, z_std_global, lower_bound, upper_bound
 
 
 def calculate_local_b_statistics(
     target_b_factor: float,
     environment_b_factors: Sequence[float],
-) -> LocalBStatistics:
+) -> dict[str, int | float]:
     valid_values = np.array(
         [value for value in environment_b_factors if math.isfinite(value)],
         dtype=float,
@@ -119,18 +103,22 @@ def calculate_local_b_statistics(
 
 def calculate_all_zeta_scores(
     structure: gemmi.Structure,
-    corr_grid: gemmi.FloatGrid,
+    corr_grid: gemmi.FloatGrid | gemmi.Ccp4Map,
     iqr_multiplier: float = 1.5,
-) -> ZetaScoreResult:
-    baseline_candidates: list[BaselineCandidate] = []
+    model_index: int | None = None,
+) -> tuple[float, float, list[dict[str, str | int | float]], float, float]:
+    if model_index is None and len(structure) != 1:
+        raise ValueError("Select model_index when scoring a multi-model structure")
+    baseline_candidates: list[dict[str, float]] = []
     all_results = []
 
-    for model in structure:
+    models = (structure[0],) if model_index is None else (structure[model_index],)
+    for model in models:
         for cra in model.all():
             res = cra.residue
             atom = cra.atom
 
-            fisher_z = corr_grid.interpolate_value(atom.pos)
+            fisher_z = sample_density_at_position(corr_grid, atom.pos)
 
             info = gemmi.find_tabulated_residue(res.name)
             is_polymer = info.is_amino_acid() or info.is_nucleic_acid()
@@ -150,6 +138,7 @@ def calculate_all_zeta_scores(
                     "fisher_z_val": fisher_z,
                     "b_factor": atom.b_iso,
                     "occupancy": atom.occ,
+                    "map_coverage": float(math.isfinite(fisher_z)),
                 }
             )
 
@@ -159,7 +148,9 @@ def calculate_all_zeta_scores(
 
     for result in all_results:
         result["zeta_score"] = (
-            result["fisher_z_val"] - z_mean_global
-        ) / z_std_global
+            (result["fisher_z_val"] - z_mean_global) / z_std_global
+            if math.isfinite(z_std_global) and z_std_global > 0
+            else math.nan
+        )
 
     return z_mean_global, z_std_global, all_results, lower_bound, upper_bound

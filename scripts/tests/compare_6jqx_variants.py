@@ -19,28 +19,28 @@ SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
 if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
-from density.calculated import calculate_xray_density, calculate_xray_model_mask
 from density.correlation import (
     calculate_voxel_sigmas,
     compute_fisher_z_field,
-    sample_density_at_atoms,
 )
-from density.difference import (
+from density.xray_difference import (
     calculate_map_mean_std,
     compute_local_spherical_moments,
     normalize_local_moments,
-    sample_fields_at_atoms_nearest,
-)
-from density.io import (
-    create_grid_from_array,
-    read_mtz_map,
-    write_ccp4_map,
 )
 from density.neighborhood import find_environment
+from density.sampling import sample_density_at_atoms, sample_fields_at_atoms_nearest
 from density.scoring import (
     calculate_all_zeta_scores,
     calculate_local_b_statistics,
     index_atom_scores,
+)
+from density.xray import (
+    calculate_xray_density,
+    calculate_xray_model_mask,
+    create_grid_from_array,
+    read_mtz_map,
+    write_ccp4_map,
 )
 
 
@@ -136,7 +136,7 @@ def calculate_case(case_id, case):
         simulated_array, experimental_array, sigmas_voxels
     )
 
-    model_mask = calculate_xray_model_mask(structure, experimental_grid)
+    model_mask = calculate_xray_model_mask(structure[0], experimental_grid)
     fisher_z_field[model_mask < 0.5] = 0.0
 
     environment, target_environment_key, atom_details = find_environment(
@@ -236,10 +236,10 @@ def calculate_case(case_id, case):
                 "seqid_num": result["seqid_num"],
                 "seqid_icode": result["seqid_icode"],
                 "atom": result["atom"],
-                "element": details["element"],
+                "element": details.element.name,
                 "symmetry_code": environment_key[5],
                 "distance_to_metal": distance,
-                "occupancy": details["occupancy"],
+                "occupancy": details.occ,
                 "b_factor": result["b_factor"],
                 "difference_map_coefficients": "DELFWT/PHDELWT",
                 "difference_sphere_radius": difference_radius,
@@ -406,7 +406,7 @@ def make_plots(atom_rows, summary_rows):
     )
     plt.close(figure)
 
-    figure, axes = plt.subplots(1, 3, figsize=(27, 10), squeeze=False)
+    figure, axes = plt.subplots(1, 3, figsize=(27, 10), squeeze=False, sharex=True)
     for axis, summary in zip(axes.flat, summary_rows):
         rows = sorted(
             [row for row in atom_rows if row["case_id"] == summary["case_id"]],
@@ -445,7 +445,9 @@ def make_plots(atom_rows, summary_rows):
     )
     plt.close(figure)
 
-    figure, axes = plt.subplots(1, 3, figsize=(21, 7), squeeze=False)
+    figure, axes = plt.subplots(
+        1, 3, figsize=(21, 7), squeeze=False, sharex=True, sharey=True
+    )
     for axis, summary in zip(axes.flat, summary_rows):
         rows = [
             row for row in atom_rows if row["case_id"] == summary["case_id"]
@@ -469,7 +471,10 @@ def make_plots(atom_rows, summary_rows):
         axis.set_title(summary["case_label"])
         axis.set_xlabel("Experimental local variance (raw map units^2)")
         axis.set_ylabel("B-factor (A^2)")
+        axis.tick_params(axis="y", labelleft=True)
         axis.grid(alpha=0.25)
+    axes[0, 0].set_xlim(left=0)
+    axes[0, 0].set_ylim(bottom=0)
     figure.tight_layout()
     figure.savefig(
         os.path.join(
@@ -480,7 +485,9 @@ def make_plots(atom_rows, summary_rows):
     )
     plt.close(figure)
 
-    figure, axes = plt.subplots(3, 2, figsize=(25, 20), squeeze=False)
+    figure, axes = plt.subplots(
+        3, 2, figsize=(25, 20), squeeze=False, sharex="col"
+    )
     moment_pairs = [
         (
             "experimental_local_mean",
@@ -524,6 +531,7 @@ def make_plots(atom_rows, summary_rows):
             axis.invert_yaxis()
             axis.set_title(f"{summary['case_label']} | {title}")
             axis.set_xlabel(x_label)
+            axis.tick_params(axis="x", labelbottom=True)
             axis.legend()
     figure.tight_layout()
     figure.savefig(
@@ -580,7 +588,9 @@ def make_plots(atom_rows, summary_rows):
     )
     plt.close(figure)
 
-    figure, axes = plt.subplots(3, 2, figsize=(25, 20), squeeze=False)
+    figure, axes = plt.subplots(
+        3, 2, figsize=(25, 20), squeeze=False, sharex="col"
+    )
     difference_fields = [
         (
             "difference_local_mean_normalized",
@@ -618,6 +628,7 @@ def make_plots(atom_rows, summary_rows):
             axis.axvline(0, color="black", linewidth=0.8)
             axis.set_title(f"{summary['case_label']} | {title}")
             axis.set_xlabel(x_label)
+            axis.tick_params(axis="x", labelbottom=True)
     figure.suptitle(
         "DELFWT/PHDELWT moments for atoms within 4 A of each target"
     )
@@ -633,34 +644,7 @@ def make_plots(atom_rows, summary_rows):
     plt.close(figure)
 
 
-def write_notes():
-    notes_path = os.path.join(RESULTS_DIRECTORY, "README.md")
-    with open(notes_path, "w", encoding="utf-8") as file:
-        file.write(
-            "# 6JQX model comparison\n\n"
-            "This comparison uses the original Zn PDB with its original MTZ, "
-            "and each model with its matching refined MTZ. Maps use "
-            "FWT/PHWT only. Therefore, differences describe each model's "
-            "agreement with its associated refined map; they do not isolate "
-            "the effect of changing only the atomic model.\n\n"
-            "The target sites are original chain A ZN 402, Ca site D:CA "
-            "1, and Mg site E:MG 1. These corrected sites correspond to "
-            "the original chain-A region.\n\n"
-            "Local analysis includes every non-hydrogen atom within 4 A, "
-            "including waters and ligands. Zeta reference statistics remain "
-            "polymer-only and are calculated independently inside each model.\n\n"
-            "Because each zeta value has its own model-specific reference mean "
-            "and standard deviation, zeta deltas are descriptive diagnostics, "
-            "not an absolute cross-model rank. Raw map amplitudes may also have "
-            "different scales between the separately refined MTZ files.\n\n"
-            "DELFWT/PHDELWT maps are analysed separately from correlation and "
-            "zetta. At every map point, local mean and population variance are "
-            "calculated with equal voxel weights inside a spherical window "
-            "whose radius is 1.5 times the resolution. Atom values come from "
-            "the closest grid point, as proposed by Martin. Raw values and "
-            "values normalized by the full-map mean and standard deviation "
-            "are saved. They are diagnostics only and do not change ranking.\n"
-        )
+
 
 
 def main():
@@ -679,8 +663,6 @@ def main():
         os.path.join(RESULTS_DIRECTORY, "summary_statistics.csv"), summary_rows
     )
     make_plots(atom_rows, summary_rows)
-    write_notes()
-
     print(f"\nComparison results: {RESULTS_DIRECTORY}")
 
 
