@@ -7,6 +7,8 @@ import shutil
 import subprocess
 import tempfile
 
+from tqdm import tqdm
+
 from refine_searched_sites import ROOT, read_searched_sites, refinement_storage
 from density.review import write_json
 
@@ -29,7 +31,9 @@ def main() -> int:
     output = storage / "metalcoord"
     failed = False
     print(f"Analyzing {len(sites)} PDBs. Results: {output}", flush=True)
-    for index, (pdb, entry) in enumerate(sites.items(), 1):
+    progress = tqdm(sites.items(), desc="Running MetalCoord", unit="PDB")
+    for pdb, entry in progress:
+        progress.set_postfix_str(f"{pdb.upper()} | {len(entry['site_paths'])} sites")
         inputs = storage / "inputs" / pdb
         model = inputs / f"{pdb}.cif"
         pdb_model = inputs / f"{pdb}.pdb"
@@ -60,7 +64,8 @@ def main() -> int:
             failed = True
             result.update(status="failed", error=str(error))
         write_json(pdb_output / "review.json", result)
-        print(f"[{index}/{len(sites)}] {pdb}: {result['status']}", flush=True)
+        if result["status"] == "failed":
+            tqdm.write(f"{pdb.upper()}: failed. See {pdb_output / 'review.json'}")
     return int(failed)
 
 
