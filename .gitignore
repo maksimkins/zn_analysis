@@ -7,11 +7,15 @@ txts/
 *.ccp4
 
 
+docs/
+tmp/
+data/
+
 __pycache__/
 *.py[cod]
 *.pyo
 
-tmp/
+
 
 .ipynb_checkpoints/
 
@@ -19,9 +23,6 @@ tmp/
 *.ccp4
 *.map
 
-pdbs/
-maps/
-results/
 
 
 .vscode/
@@ -32,5 +33,4 @@ results/
 Thumbs.db
 
 
-results/
 

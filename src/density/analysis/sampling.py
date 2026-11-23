@@ -6,7 +6,7 @@ import numpy as np
 import numpy.typing as npt
 from scipy import ndimage
 
-from .cryo_em import cryo_em_map_geometry
+from ..maps.cryo_em import cryo_em_map_geometry
 from .neighborhood import AtomKey
 
 

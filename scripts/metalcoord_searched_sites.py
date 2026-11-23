@@ -10,7 +10,7 @@ import tempfile
 from tqdm import tqdm
 
 from refine_searched_sites import ROOT, read_searched_sites, refinement_storage
-from density.review import write_json
+from density.refinement.review import write_json
 
 
 def main() -> int:

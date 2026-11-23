@@ -5,7 +5,7 @@ import numpy as np
 import numpy.typing as npt
 from scipy import fft
 
-from .correlation import calculate_voxel_sigmas, compute_fisher_z_field
+from ..analysis.local.correlation import calculate_voxel_sigmas, compute_fisher_z_field
 
 
 def cryo_em_map_geometry(density_map: gemmi.Ccp4Map) -> tuple[np.ndarray, np.ndarray]:

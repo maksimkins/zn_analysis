@@ -12,9 +12,9 @@ import re
 import sys
 from typing import Any
 
-PROJECT_DIRECTORY = Path(r"C:\Users\Maxim\Desktop\zn_analysis")
+PROJECT_DIRECTORY = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_DIRECTORY / "src"))
-from density.refinement_paths import refinement_storage
+from density.refinement.refinement_paths import refinement_storage
 
 _CURRENT_REVIEW = globals().get("_CURRENT_REVIEW", {})
 
@@ -24,15 +24,13 @@ def centre_on_site(site_path: str, result: dict[str, Any], models: dict[str, int
 
     positions = result.get("site_positions", {}).get(site_path, {})
     parts = site_path.strip("/").split("/")
-    if len(parts) != 4:
-        return False
+    if len(parts) != 4: return False
+    
     _, chain, sequence, atom_name = parts
     sequence_id = re.fullmatch(r"(-?\d+)([A-Za-z]?)", sequence)
-    if sequence_id is None:
-        return False
+    if sequence_id is None: return False
     for version in ("refined", "deposited"):
-        if version not in models:
-            continue
+        if version not in models: continue
         if version in positions:
             coot.set_rotation_centre(*positions[version])
             return True
@@ -85,8 +83,7 @@ def open_refined_review(run_directory: str | Path, site_path: str | None = None)
          [result.get("map_mtz"), run / "refined.mtz"], (0.1, 0.8, 0.8)),
     ):
         suffix = f" [{state}]" if version == "refined" and state != "ready" else ""
-        model_candidates = list(dict.fromkeys(Path(path) for path in model_candidates if path))
-        for path in model_candidates:
+        for path in dict.fromkeys(Path(path) for path in model_candidates if path):
             if not path.is_file():
                 continue
             try:
@@ -103,7 +100,7 @@ def open_refined_review(run_directory: str | Path, site_path: str | None = None)
                 break
             except Exception as error:
                 messages.append(f"Cannot open {version} model {path.name}: {error}")
-        if version not in models:
+        else:
             messages.append(f"{version.capitalize()} model is unavailable.")
 
         map_candidates = list(dict.fromkeys(Path(path) for path in map_candidates if path))
@@ -127,7 +124,7 @@ def open_refined_review(run_directory: str | Path, site_path: str | None = None)
                     break
                 except Exception as error:
                     messages.append(f"Cannot open {version} {amplitude} from {path.name}: {error}")
-            if (version, amplitude) not in maps:
+            else:
                 messages.append(f"{version.capitalize()} {amplitude}/{phase} map is unavailable.")
 
     if "deposited" in models and "refined" in models:
@@ -145,9 +142,7 @@ def open_refined_review(run_directory: str | Path, site_path: str | None = None)
             coot.set_show_symmetry_molecule(model, 1)
     if selected_site and not centre_on_site(selected_site, result, models):
         messages.append(f"Cannot centre on {selected_site}; available objects are still displayed.")
-    scrollable = maps.get(("refined", "FWT"), maps.get(("deposited", "FWT")))
-    if scrollable is None and maps:
-        scrollable = next(iter(maps.values()))
+    scrollable = maps.get(("refined", "FWT"), maps.get(("deposited", "FWT"), next(iter(maps.values()), None)))
     if scrollable is not None:
         coot.set_scrollable_map(scrollable)
     if loaded:
@@ -162,7 +157,7 @@ def open_refined_review(run_directory: str | Path, site_path: str | None = None)
                 objects[key] = molecule
                 messages.append(f"Cannot close previous review object {molecule}: {error}")
         _CURRENT_REVIEW.clear()
-        _CURRENT_REVIEW.update({"result": result, "site_path": selected_site, "objects": objects})
+        _CURRENT_REVIEW.update(result=result, site_path=selected_site, objects=objects)
     else:
         messages.append("No replacement objects loaded; previous review remains open.")
     coot.add_status_bar_text(f"{pdb_id.upper()} | refinement: {state} | {len(loaded)} objects loaded")
@@ -180,7 +175,7 @@ def review_refined_site(pdb_id: str, site_path: str | None = None) -> str:
     if not re.fullmatch(r"[0-9][a-z0-9]{3}", pdb_id):
         raise ValueError("Expected a four-character PDB accession.")
     output = refinement_storage() / "coot_review" / pdb_id
-    runs = list(output.glob("*/review.json"))
-    run = max(runs, key=lambda path: path.stat().st_mtime_ns).parent if runs else refinement_storage() / "inputs" / pdb_id
+    latest = max(output.glob("*/review.json"), key=lambda path: path.stat().st_mtime_ns, default=None)
+    run = latest.parent if latest else refinement_storage() / "inputs" / pdb_id
     open_refined_review(run, site_path)
     return str(run)

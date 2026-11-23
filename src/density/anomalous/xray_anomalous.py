@@ -3,9 +3,9 @@ from collections.abc import Mapping
 import gemmi
 import numpy as np
 
-from .neighborhood import AtomKey, EnvironmentKey
-from .sampling import sample_density_at_position, sample_fields_at_atoms_nearest
-from .xray_difference import calculate_map_mean_std, compute_local_spherical_moments, normalize_local_moments
+from ..analysis.neighborhood import AtomKey, EnvironmentKey
+from ..analysis.sampling import sample_density_at_position, sample_fields_at_atoms_nearest
+from ..analysis.local.xray_difference import calculate_map_mean_std, compute_local_spherical_moments, normalize_local_moments
 
 
 def calculate_anomalous_atom_statistics(grid: gemmi.FloatGrid, environment: Mapping[EnvironmentKey, float],

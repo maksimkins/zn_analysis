@@ -5,8 +5,8 @@ from typing import Sequence, cast
 import gemmi
 import numpy as np
 
-from .neighborhood import AtomKey
-from .sampling import sample_density_at_position
+from ..neighborhood import AtomKey
+from ..sampling import sample_density_at_position
 
 
 def index_atom_scores(

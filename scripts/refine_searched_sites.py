@@ -15,9 +15,9 @@ from tqdm import tqdm
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from density.review import update_site_reviews, write_json
-from density.refinement_paths import refinement_storage
-from density.xray_refinement import run_refined_review
+from density.refinement.review import update_site_reviews, write_json
+from density.refinement.refinement_paths import refinement_storage
+from density.refinement.xray_refinement import run_refined_review
 
 NCYCLE = 5
 PREFER_INTENSITY = True

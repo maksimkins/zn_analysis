@@ -23,18 +23,18 @@ SOURCE_DIRECTORY = os.path.join(ROOT_DIRECTORY, "src")
 if SOURCE_DIRECTORY not in sys.path:
     sys.path.insert(0, SOURCE_DIRECTORY)
 
-from density.correlation import (
+from density.analysis.local.correlation import (
     calculate_voxel_sigmas,
     compute_fisher_z_field,
 )
-from density.neighborhood import find_environment
-from density.sampling import sample_density_at_atoms
-from density.scoring import (
+from density.analysis.neighborhood import find_environment
+from density.analysis.sampling import sample_density_at_atoms
+from density.analysis.local.scoring import (
     calculate_all_zeta_scores,
     calculate_local_b_statistics,
     index_atom_scores,
 )
-from density.xray import (
+from density.maps.xray import (
     calculate_xray_density,
     calculate_xray_model_mask,
     read_mtz_map,

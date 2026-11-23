@@ -18,9 +18,9 @@ from tqdm import tqdm
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from density.xray_refinement import validate_refined_outputs, zinc_site_positions
-from density.refinement_paths import refinement_storage
-from density.review import write_json
+from density.refinement.xray_refinement import validate_refined_outputs, zinc_site_positions
+from density.refinement.refinement_paths import refinement_storage
+from density.refinement.review import write_json
 
 
 def write_site_lists(project: Path, reviews: dict[str, Any]) -> None:
