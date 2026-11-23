@@ -1,0 +1,14 @@
+# Python dependencies for analysis scripts and notebooks.
+gemmi
+ipykernel
+ipython
+matplotlib
+numpy
+pandas
+requests
+scipy>=1.15
+servalcat
+tqdm
+
+# Coot provides its own Python module. The MetalCoord batch script expects
+# the metalCoord executable on PATH.
