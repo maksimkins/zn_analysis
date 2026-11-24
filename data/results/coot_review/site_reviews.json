@@ -1,0 +1,6822 @@
+{
+  "1c7k": {
+    "resolution_angstrom": 1,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/133/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1c7k', '/1/A/133/ZN')"
+      }
+    }
+  },
+  "1eb6": {
+    "resolution_angstrom": 1.0050344467163086,
+    "rwork": {
+      "before": 0.1056387040070813,
+      "after": 0.10625624863366052
+    },
+    "rfree": {
+      "before": 0.12726697867672554,
+      "after": 0.12730607605032987
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/178/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1eb6', '/1/A/178/ZN')"
+      }
+    }
+  },
+  "1i27": {
+    "resolution_angstrom": 1.02,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Experimental reflections unavailable for 1I27: RCSB has no structure-factor file and PDBe lists no structure-factor download. Re-refinement cannot proceed; deposited data remain available.",
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)"
+      ],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/999/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1i27', '/1/A/999/ZN')"
+      }
+    }
+  },
+  "1jk3": {
+    "resolution_angstrom": 1.09,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Experimental reflections unavailable for 1JK3: RCSB has no structure-factor file and PDBe lists no structure-factor download. Re-refinement cannot proceed; deposited data remain available.",
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)"
+      ],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/400/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1jk3', '/1/A/400/ZN')"
+      },
+      "/1/A/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1jk3', '/1/A/401/ZN')"
+      }
+    }
+  },
+  "1k4p": {
+    "resolution_angstrom": 1,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Experimental reflections unavailable for 1K4P: RCSB has no structure-factor file and PDBe lists no structure-factor download. Re-refinement cannot proceed; deposited data remain available.",
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)"
+      ],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/1003/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1k4p', '/1/A/1003/ZN')"
+      },
+      "/1/A/1004/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1k4p', '/1/A/1004/ZN')"
+      },
+      "/1/A/1005/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1k4p', '/1/A/1005/ZN')"
+      },
+      "/1/A/1006/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1k4p', '/1/A/1006/ZN')"
+      },
+      "/1/A/1007/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1k4p', '/1/A/1007/ZN')"
+      }
+    }
+  },
+  "1lu0": {
+    "resolution_angstrom": 1.0319124460220337,
+    "rwork": {
+      "before": 0.11958438287224152,
+      "after": 0.12206298013396003
+    },
+    "rfree": {
+      "before": 0.11704978343788255,
+      "after": 0.12479216506524811
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1lu0', '/1/A/201/ZN')"
+      }
+    }
+  },
+  "1lug": {
+    "resolution_angstrom": 0.95,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Experimental reflections unavailable for 1LUG: RCSB has no structure-factor file and PDBe lists no structure-factor download. Re-refinement cannot proceed; deposited data remain available.",
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)"
+      ],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/1001/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1lug', '/1/A/1001/ZN')"
+      }
+    }
+  },
+  "1mfm": {
+    "resolution_angstrom": 1.02,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/154/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1mfm', '/1/A/154/ZN')"
+      }
+    }
+  },
+  "1moo": {
+    "resolution_angstrom": 1.0500074625015259,
+    "rwork": {
+      "before": 0.4555212515367921,
+      "after": 0.3440348540825717
+    },
+    "rfree": {
+      "before": 0.46103763201072956,
+      "after": 0.3500596042848172
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (12 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/262/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1moo', '/1/A/262/ZN')"
+      }
+    }
+  },
+  "1mso": {
+    "resolution_angstrom": 1,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Experimental reflections unavailable for 1MSO: RCSB has no structure-factor file and PDBe lists no structure-factor download. Re-refinement cannot proceed; deposited data remain available.",
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)"
+      ],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/D/501/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1mso', '/1/D/501/ZN')"
+      },
+      "/1/D/502/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1mso', '/1/D/502/ZN')"
+      }
+    }
+  },
+  "1mwq": {
+    "resolution_angstrom": 0.9900001287460327,
+    "rwork": {
+      "before": 0.10112464043313438,
+      "after": 0.10742383886879948
+    },
+    "rfree": {
+      "before": 0.1128859070903531,
+      "after": 0.11871631492404862
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (13 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1mwq', '/1/A/301/ZN')"
+      },
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1mwq', '/1/A/303/ZN')"
+      },
+      "/1/B/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1mwq', '/1/B/302/ZN')"
+      },
+      "/1/B/304/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1mwq', '/1/B/304/ZN')"
+      }
+    }
+  },
+  "1qtw": {
+    "resolution_angstrom": 1.02,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Experimental reflections unavailable for 1QTW: RCSB has no structure-factor file and PDBe lists no structure-factor download. Re-refinement cannot proceed; deposited data remain available.",
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)"
+      ],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1qtw', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1qtw', '/1/A/302/ZN')"
+      },
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1qtw', '/1/A/303/ZN')"
+      }
+    }
+  },
+  "1rtq": {
+    "resolution_angstrom": 0.95,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Experimental reflections unavailable for 1RTQ: RCSB has no structure-factor file and PDBe lists no structure-factor download. Re-refinement cannot proceed; deposited data remain available.",
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)"
+      ],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/701/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1rtq', '/1/A/701/ZN')"
+      },
+      "/1/A/702/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1rtq', '/1/A/702/ZN')"
+      }
+    }
+  },
+  "1y93": {
+    "resolution_angstrom": 1.0294227600097656,
+    "rwork": {
+      "before": 0.15640827441928656,
+      "after": 0.14519137093683926
+    },
+    "rfree": {
+      "before": 0.16696754002158365,
+      "after": 0.1603451968472018
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (23 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/264/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1y93', '/1/A/264/ZN')"
+      },
+      "/1/A/265/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('1y93', '/1/A/265/ZN')"
+      }
+    }
+  },
+  "2bf9": {
+    "resolution_angstrom": 0.99,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/37/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2bf9', '/1/A/37/ZN')"
+      }
+    }
+  },
+  "2c9v": {
+    "resolution_angstrom": 1.0696783065795898,
+    "rwork": {
+      "before": 0.13013688614505858,
+      "after": 0.12879997010564556
+    },
+    "rfree": {
+      "before": 0.1570222713391236,
+      "after": 0.15497310356028496
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (16 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/155/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2c9v', '/1/A/155/ZN')"
+      },
+      "/1/F/155/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2c9v', '/1/F/155/ZN')"
+      }
+    }
+  },
+  "2d5m": {
+    "resolution_angstrom": 1.0496935844421387,
+    "rwork": {
+      "before": 0.13218236291717025,
+      "after": 0.12050504591096887
+    },
+    "rfree": {
+      "before": 0.15505532882106776,
+      "after": 0.13993905182339367
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2d5m', '/1/A/201/ZN')"
+      },
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2d5m', '/1/A/202/ZN')"
+      },
+      "/1/A/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2d5m', '/1/A/203/ZN')"
+      }
+    }
+  },
+  "2e4t": {
+    "resolution_angstrom": 0.9603379964828491,
+    "rwork": {
+      "before": 0.1167565940342595,
+      "after": 0.11437385304521439
+    },
+    "rfree": {
+      "before": 0.12876369984273633,
+      "after": 0.12639618991025642
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (13 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/700/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2e4t', '/1/A/700/ZN')"
+      }
+    }
+  },
+  "2fou": {
+    "resolution_angstrom": 0.99,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/262/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2fou', '/1/A/262/ZN')"
+      }
+    }
+  },
+  "2iim": {
+    "resolution_angstrom": 1.0002081394195557,
+    "rwork": {
+      "before": 0.11499382803698859,
+      "after": 0.12085665857634655
+    },
+    "rfree": {
+      "before": 0.13566804592664727,
+      "after": 0.13555729798814073
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (10 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/500/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2iim', '/1/A/500/ZN')"
+      }
+    }
+  },
+  "2ili": {
+    "resolution_angstrom": 1.0499745607376099,
+    "rwork": {
+      "before": 0.12688576383743186,
+      "after": 0.12255105005435293
+    },
+    "rfree": {
+      "before": 0.12960018339324267,
+      "after": 0.1362667571211507
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Rfree-Rwork gap increased by 0.0110; exceeds provisional 0.01 review threshold.",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/262/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2ili', '/1/A/262/ZN')"
+      }
+    }
+  },
+  "2nno": {
+    "resolution_angstrom": 1.009713888168335,
+    "rwork": {
+      "before": 0.10730570072781696,
+      "after": 0.11374645521017104
+    },
+    "rfree": {
+      "before": 0.12621799076296114,
+      "after": 0.13051872712739493
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/262/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2nno', '/1/A/262/ZN')"
+      }
+    }
+  },
+  "2nns": {
+    "resolution_angstrom": 1.0313643217086792,
+    "rwork": {
+      "before": 0.22025070818491665,
+      "after": 0.14966186421949512
+    },
+    "rfree": {
+      "before": 0.23911050389560212,
+      "after": 0.17093377775779464
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/262/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2nns', '/1/A/262/ZN')"
+      }
+    }
+  },
+  "2ob3": {
+    "resolution_angstrom": 1.04,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/901/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2ob3', '/1/A/901/ZN')"
+      },
+      "/1/A/902/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2ob3', '/1/A/902/ZN')"
+      },
+      "/1/B/903/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2ob3', '/1/B/903/ZN')"
+      },
+      "/1/B/904/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2ob3', '/1/B/904/ZN')"
+      }
+    }
+  },
+  "2pve": {
+    "resolution_angstrom": 0.7618646025657654,
+    "rwork": {
+      "before": 0.26695434966228776,
+      "after": 0.1694497925881537
+    },
+    "rfree": {
+      "before": 0.2740092098723921,
+      "after": 0.17550800573950007
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pve', '/1/A/301/ZN')"
+      },
+      "/1/B/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pve', '/1/B/302/ZN')"
+      },
+      "/1/C/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pve', '/1/C/303/ZN')"
+      }
+    }
+  },
+  "2pvx": {
+    "resolution_angstrom": 1.0003654956817627,
+    "rwork": {
+      "before": 0.11672191137253718,
+      "after": 0.1223420915051912
+    },
+    "rfree": {
+      "before": 0.1541158711733028,
+      "after": 0.15454043341701693
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/901/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/A/901/ZN')"
+      },
+      "/1/B/902/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/B/902/ZN')"
+      },
+      "/1/C/903/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/C/903/ZN')"
+      },
+      "/1/D/904/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/D/904/ZN')"
+      },
+      "/1/E/905/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/E/905/ZN')"
+      },
+      "/1/F/906/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/F/906/ZN')"
+      },
+      "/1/G/907/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/G/907/ZN')"
+      },
+      "/1/H/908/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2pvx', '/1/H/908/ZN')"
+      }
+    }
+  },
+  "2w14": {
+    "resolution_angstrom": 1.0800145864486694,
+    "rwork": {
+      "before": 0.1112794266217753,
+      "after": 0.1069090211370146
+    },
+    "rfree": {
+      "before": 0.13359574070636435,
+      "after": 0.12837274992051553
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/1203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2w14', '/1/A/1203/ZN')"
+      }
+    }
+  },
+  "2w15": {
+    "resolution_angstrom": 1.0500084161758423,
+    "rwork": {
+      "before": 0.11001471049986378,
+      "after": 0.10677017929138456
+    },
+    "rfree": {
+      "before": 0.13226978927915037,
+      "after": 0.1285404934510933
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/1203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2w15', '/1/A/1203/ZN')"
+      }
+    }
+  },
+  "2wyt": {
+    "resolution_angstrom": 0.9988434314727783,
+    "rwork": {
+      "before": 0.12434557444965473,
+      "after": 0.12208593710284467
+    },
+    "rfree": {
+      "before": 0.1472788919693424,
+      "after": 0.14511376217257546
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (20 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2wyt', '/1/A/202/ZN')"
+      },
+      "/1/A/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2wyt', '/1/A/203/ZN')"
+      },
+      "/1/F/204/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2wyt', '/1/F/204/ZN')"
+      },
+      "/1/F/205/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2wyt', '/1/F/205/ZN')"
+      }
+    }
+  },
+  "2xod": {
+    "resolution_angstrom": 0.9600051641464233,
+    "rwork": {
+      "before": 0.11086119480869144,
+      "after": 0.12154078449663078
+    },
+    "rfree": {
+      "before": 0.1340281945093819,
+      "after": 0.14015651349584657
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/1120/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2xod', '/1/A/1120/ZN')"
+      }
+    }
+  },
+  "2yhg": {
+    "resolution_angstrom": 1.0800033807754517,
+    "rwork": {
+      "before": 0.1340888939233623,
+      "after": 0.12726408380315601
+    },
+    "rfree": {
+      "before": 0.1507127655323107,
+      "after": 0.1443690671661336
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (29 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/1941/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('2yhg', '/1/A/1941/ZN')"
+      }
+    }
+  },
+  "30ta": {
+    "resolution_angstrom": 1.050209403038025,
+    "rwork": {
+      "before": 0.16425734655125612,
+      "after": 0.16452443856992932
+    },
+    "rfree": {
+      "before": 0.1799091467749985,
+      "after": 0.18139923142982295
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('30ta', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "3akq": {
+    "resolution_angstrom": 0.9700073599815369,
+    "rwork": {
+      "before": 0.18055244772028647,
+      "after": 0.1252093334381129
+    },
+    "rfree": {
+      "before": 0.1859484521476235,
+      "after": 0.13706934762944614
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (11 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/191/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3akq', '/1/A/191/ZN')"
+      },
+      "/1/A/192/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3akq', '/1/A/192/ZN')"
+      },
+      "/1/A/193/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3akq', '/1/A/193/ZN')"
+      },
+      "/1/A/194/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3akq', '/1/A/194/ZN')"
+      },
+      "/1/A/195/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3akq', '/1/A/195/ZN')"
+      }
+    }
+  },
+  "3dha": {
+    "resolution_angstrom": 0.95,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/255/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3dha', '/1/A/255/ZN')"
+      },
+      "/1/A/256/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3dha', '/1/A/256/ZN')"
+      }
+    }
+  },
+  "3ea6": {
+    "resolution_angstrom": 0.92,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/1001/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3ea6', '/1/A/1001/ZN')"
+      }
+    }
+  },
+  "3f7l": {
+    "resolution_angstrom": 0.9905101656913757,
+    "rwork": {
+      "before": 0.1031230340216246,
+      "after": 0.10803449933434163
+    },
+    "rfree": {
+      "before": 0.12708104823755517,
+      "after": 0.12852292162169163
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3f7l', '/1/A/203/ZN')"
+      }
+    }
+  },
+  "3fmu": {
+    "resolution_angstrom": 1.0331884622573853,
+    "rwork": {
+      "before": 0.11311289330364228,
+      "after": 0.11014291378809395
+    },
+    "rfree": {
+      "before": 0.12523285111339807,
+      "after": 0.12344836906219667
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (64 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/332/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/332/ZN')"
+      },
+      "/1/A/333/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/333/ZN')"
+      },
+      "/1/A/334/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/334/ZN')"
+      },
+      "/1/A/336/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/336/ZN')"
+      },
+      "/1/A/337/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/337/ZN')"
+      },
+      "/1/A/338/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/338/ZN')"
+      },
+      "/1/A/339/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/339/ZN')"
+      },
+      "/1/A/340/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fmu', '/1/A/340/ZN')"
+      }
+    }
+  },
+  "3fym": {
+    "resolution_angstrom": 1,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/2001/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3fym', '/1/A/2001/ZN')"
+      }
+    }
+  },
+  "3k34": {
+    "resolution_angstrom": 0.9,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags or unrecognized flag labels. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/1002/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3k34', '/1/A/1002/ZN')"
+      }
+    }
+  },
+  "3ks3": {
+    "resolution_angstrom": 0.9003466963768005,
+    "rwork": {
+      "before": 0.1342244480338947,
+      "after": 0.1144462721387043
+    },
+    "rfree": {
+      "before": 0.13430536383493544,
+      "after": 0.1198900501310252
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/262/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3ks3', '/1/A/262/ZN')"
+      }
+    }
+  },
+  "3pb6": {
+    "resolution_angstrom": 1.049337387084961,
+    "rwork": {
+      "before": 0.15755687629402465,
+      "after": 0.12125803237954912
+    },
+    "rfree": {
+      "before": 0.15639735782258743,
+      "after": 0.13363818421469337
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free-R1work gap increased by 0.0135; exceeds provisional 0.01 review threshold.",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/X/400/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3pb6', '/1/X/400/ZN')"
+      }
+    }
+  },
+  "3ql9": {
+    "resolution_angstrom": 0.9299176335334778,
+    "rwork": {
+      "before": 0.12007112765143826,
+      "after": 0.10416107014991588
+    },
+    "rfree": {
+      "before": 0.12779752657261084,
+      "after": 0.11304261345905194
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/1/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3ql9', '/1/A/1/ZN')"
+      },
+      "/1/A/2/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3ql9', '/1/A/2/ZN')"
+      },
+      "/1/A/3/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3ql9', '/1/A/3/ZN')"
+      }
+    }
+  },
+  "3t7l": {
+    "resolution_angstrom": 1.0900119543075562,
+    "rwork": {
+      "before": 0.14159678688741936,
+      "after": 0.1238074989349609
+    },
+    "rfree": {
+      "before": 0.153697406839823,
+      "after": 0.13893665820447026
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/1/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3t7l', '/1/A/1/ZN')"
+      },
+      "/1/A/2/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3t7l', '/1/A/2/ZN')"
+      }
+    }
+  },
+  "3tc8": {
+    "resolution_angstrom": 1.06,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/350/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3tc8', '/1/A/350/ZN')"
+      },
+      "/1/B/350/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3tc8', '/1/B/350/ZN')"
+      }
+    }
+  },
+  "3u7c": {
+    "resolution_angstrom": 0.9298015832901001,
+    "rwork": {
+      "before": 0.09405651185233818,
+      "after": 0.09872215769945634
+    },
+    "rfree": {
+      "before": 0.11618631170931065,
+      "after": 0.11831004141345096
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/262/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3u7c', '/1/A/262/ZN')"
+      }
+    }
+  },
+  "3v1e": {
+    "resolution_angstrom": 1.0727437734603882,
+    "rwork": {
+      "before": 0.14299675011507115,
+      "after": 0.13506643215714675
+    },
+    "rfree": {
+      "before": 0.15810149588100192,
+      "after": 0.15301099246312738
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3v1e', '/1/A/101/ZN')"
+      },
+      "/1/A/102/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3v1e', '/1/A/102/ZN')"
+      }
+    }
+  },
+  "3v7x": {
+    "resolution_angstrom": 1.0320043563842773,
+    "rwork": {
+      "before": 0.458132396672999,
+      "after": 0.3781180004394695
+    },
+    "rfree": {
+      "before": 0.4619752535634311,
+      "after": 0.38391492420798173
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (18 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/2001/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3v7x', '/1/A/2001/ZN')"
+      }
+    }
+  },
+  "3vbd": {
+    "resolution_angstrom": 1.0497596263885498,
+    "rwork": {
+      "before": 0.12892676909682785,
+      "after": 0.12139817963651962
+    },
+    "rfree": {
+      "before": 0.15344161714709337,
+      "after": 0.14530353199025636
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (10 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/2001/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3vbd', '/1/A/2001/ZN')"
+      }
+    }
+  },
+  "3w7y": {
+    "resolution_angstrom": 0.920078456401825,
+    "rwork": {
+      "before": 0.15520513949055437,
+      "after": 0.1486238090835715
+    },
+    "rfree": {
+      "before": 0.17258189820635436,
+      "after": 0.16608013655403098
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/B/501/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3w7y', '/1/B/501/ZN')"
+      },
+      "/1/D/501/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('3w7y', '/1/D/501/ZN')"
+      }
+    }
+  },
+  "4a7s": {
+    "resolution_angstrom": 1.0570306777954102,
+    "rwork": {
+      "before": 0.1598282403875883,
+      "after": 0.1568950883374189
+    },
+    "rfree": {
+      "before": 0.1967203945533126,
+      "after": 0.19361893642666542
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (17 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/1155/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4a7s', '/1/A/1155/ZN')"
+      },
+      "/1/F/1156/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4a7s', '/1/F/1156/ZN')"
+      }
+    }
+  },
+  "4a7u": {
+    "resolution_angstrom": 0.9002466201782227,
+    "rwork": {
+      "before": 0.13622142597062242,
+      "after": 0.13810690071572082
+    },
+    "rfree": {
+      "before": 0.14964227506140917,
+      "after": 0.15099832036344235
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/1158/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4a7u', '/1/A/1158/ZN')"
+      },
+      "/1/F/1157/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4a7u', '/1/F/1157/ZN')"
+      }
+    }
+  },
+  "4a7v": {
+    "resolution_angstrom": 0.9995660185813904,
+    "rwork": {
+      "before": 0.13608968028763255,
+      "after": 0.1367559618445974
+    },
+    "rfree": {
+      "before": 0.1596386685269299,
+      "after": 0.16004979896172988
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/1158/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4a7v', '/1/A/1158/ZN')"
+      },
+      "/1/F/1157/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4a7v', '/1/F/1157/ZN')"
+      }
+    }
+  },
+  "4egu": {
+    "resolution_angstrom": 0.95,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4egu', '/1/A/202/ZN')"
+      },
+      "/1/B/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4egu', '/1/B/202/ZN')"
+      }
+    }
+  },
+  "4fpt": {
+    "resolution_angstrom": 0.9802197217941284,
+    "rwork": {
+      "before": 0.11405635852104566,
+      "after": 0.11876526429558822
+    },
+    "rfree": {
+      "before": 0.12097564718150902,
+      "after": 0.1310375219783229
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free increased by 0.0101; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4fpt', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "4frc": {
+    "resolution_angstrom": 0.9800487160682678,
+    "rwork": {
+      "before": 0.11116381672017053,
+      "after": 0.12042523108637963
+    },
+    "rfree": {
+      "before": 0.11176300380097055,
+      "after": 0.12245268078420399
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free increased by 0.0107; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4frc', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "4fu5": {
+    "resolution_angstrom": 0.979927659034729,
+    "rwork": {
+      "before": 0.10901991178769195,
+      "after": 0.11961215708051401
+    },
+    "rfree": {
+      "before": 0.12360477532699717,
+      "after": 0.13645813000140466
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free increased by 0.0129; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4fu5', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "4fvn": {
+    "resolution_angstrom": 1.050242304801941,
+    "rwork": {
+      "before": 0.11956553305279649,
+      "after": 0.12113131110173928
+    },
+    "rfree": {
+      "before": 0.12181920899836617,
+      "after": 0.13196741942598095
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free increased by 0.0101; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4fvn', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "4fvo": {
+    "resolution_angstrom": 1.0496703386306763,
+    "rwork": {
+      "before": 0.11628369085849746,
+      "after": 0.11853690710098759
+    },
+    "rfree": {
+      "before": 0.1240225551405959,
+      "after": 0.13068510547151893
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4fvo', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "4gzn": {
+    "resolution_angstrom": 0.99,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/C/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4gzn', '/1/C/203/ZN')"
+      },
+      "/1/C/204/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4gzn', '/1/C/204/ZN')"
+      }
+    }
+  },
+  "4hif": {
+    "resolution_angstrom": 0.8492439985275269,
+    "rwork": {
+      "before": 0.10199265080860412,
+      "after": 0.10064024361078408
+    },
+    "rfree": {
+      "before": 0.11582458470505333,
+      "after": 0.12041372230185472
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hif', '/1/A/101/ZN')"
+      },
+      "/1/B/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hif', '/1/B/101/ZN')"
+      }
+    }
+  },
+  "4hl2": {
+    "resolution_angstrom": 1.0503493547439575,
+    "rwork": {
+      "before": 0.13113102308359978,
+      "after": 0.12477742584781991
+    },
+    "rfree": {
+      "before": 0.15178656633371254,
+      "after": 0.14705173463107796
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (15 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hl2', '/1/A/302/ZN')"
+      },
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hl2', '/1/A/303/ZN')"
+      },
+      "/1/B/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hl2', '/1/B/303/ZN')"
+      },
+      "/1/B/304/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hl2', '/1/B/304/ZN')"
+      },
+      "/1/B/305/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hl2', '/1/B/305/ZN')"
+      }
+    }
+  },
+  "4hno": {
+    "resolution_angstrom": 0.9194,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hno', '/1/A/301/ZN')"
+      },
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hno', '/1/A/303/ZN')"
+      },
+      "/1/A/305/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4hno', '/1/A/305/ZN')"
+      }
+    }
+  },
+  "4ivv": {
+    "resolution_angstrom": 1.050002932548523,
+    "rwork": {
+      "before": 0.13957173265953093,
+      "after": 0.13228259818445537
+    },
+    "rfree": {
+      "before": 0.15484145710888894,
+      "after": 0.15061315693680033
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4ivv', '/1/A/201/ZN')"
+      }
+    }
+  },
+  "4m9v": {
+    "resolution_angstrom": 0.9685472846031189,
+    "rwork": {
+      "before": 0.1216244488018302,
+      "after": 0.11147808356554101
+    },
+    "rfree": {
+      "before": 0.13288275193613738,
+      "after": 0.12628788311800224
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (14 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/C/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4m9v', '/1/C/201/ZN')"
+      },
+      "/1/C/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4m9v', '/1/C/202/ZN')"
+      },
+      "/1/F/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4m9v', '/1/F/201/ZN')"
+      },
+      "/1/F/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4m9v', '/1/F/202/ZN')"
+      }
+    }
+  },
+  "4mtu": {
+    "resolution_angstrom": 0.9705128073692322,
+    "rwork": {
+      "before": 0.12385680822227546,
+      "after": 0.1332342070651066
+    },
+    "rfree": {
+      "before": 0.1332498034430634,
+      "after": 0.13991030804212634
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4mtu', '/1/A/201/ZN')"
+      }
+    }
+  },
+  "4mty": {
+    "resolution_angstrom": 1.0000064373016357,
+    "rwork": {
+      "before": 0.10652949753812019,
+      "after": 0.10417338662143014
+    },
+    "rfree": {
+      "before": 0.12321833508408796,
+      "after": 0.12059492808978198
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4mty', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "4npd": {
+    "resolution_angstrom": 0.8998240232467651,
+    "rwork": {
+      "before": 0.11670871438132943,
+      "after": 0.10747806375575221
+    },
+    "rfree": {
+      "before": 0.13527364408466688,
+      "after": 0.12591711460712735
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4npd', '/1/A/101/ZN')"
+      },
+      "/1/A/102/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4npd', '/1/A/102/ZN')"
+      }
+    }
+  },
+  "4pzh": {
+    "resolution_angstrom": 1.059149146080017,
+    "rwork": {
+      "before": 0.12417317489841039,
+      "after": 0.12208005880339293
+    },
+    "rfree": {
+      "before": 0.14735305919471692,
+      "after": 0.1445736391400174
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4pzh', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "4q78": {
+    "resolution_angstrom": 1.0001288652420044,
+    "rwork": {
+      "before": 0.17553966189573988,
+      "after": 0.17066720550991998
+    },
+    "rfree": {
+      "before": 0.20077343856200922,
+      "after": 0.19704182154925798
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4q78', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "4ww6": {
+    "resolution_angstrom": 1.0602266788482666,
+    "rwork": {
+      "before": 0.1137563163746881,
+      "after": 0.11098193945631192
+    },
+    "rfree": {
+      "before": 0.13424729216990725,
+      "after": 0.13145705396166052
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4ww6', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "4yx4": {
+    "resolution_angstrom": 1.0086065530776978,
+    "rwork": {
+      "before": 0.14792534149596112,
+      "after": 0.14013516140205942
+    },
+    "rfree": {
+      "before": 0.16558633394079397,
+      "after": 0.1569566243656077
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4yx4', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "4yxi": {
+    "resolution_angstrom": 0.9590829610824585,
+    "rwork": {
+      "before": 0.13537760746538277,
+      "after": 0.13165867954031973
+    },
+    "rfree": {
+      "before": 0.14677080974045278,
+      "after": 0.14456412151018314
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4yxi', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "4yxo": {
+    "resolution_angstrom": 1.059605598449707,
+    "rwork": {
+      "before": 0.14816654388341446,
+      "after": 0.13998999259126807
+    },
+    "rfree": {
+      "before": 0.16316287746809666,
+      "after": 0.15685653264347
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4yxo', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "4yxu": {
+    "resolution_angstrom": 1.0797169208526611,
+    "rwork": {
+      "before": 0.13871109571164972,
+      "after": 0.12914260723027168
+    },
+    "rfree": {
+      "before": 0.15528913554030221,
+      "after": 0.14734860395151794
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4yxu', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "4yyt": {
+    "resolution_angstrom": 1.069481611251831,
+    "rwork": {
+      "before": 0.1380205440634586,
+      "after": 0.12999137472165842
+    },
+    "rfree": {
+      "before": 0.15761472323364115,
+      "after": 0.15285139158716723
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/307/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4yyt', '/1/A/307/ZN')"
+      }
+    }
+  },
+  "4zo2": {
+    "resolution_angstrom": 1.0902880430221558,
+    "rwork": {
+      "before": 0.12989014219297187,
+      "after": 0.12544218783349706
+    },
+    "rfree": {
+      "before": 0.14891137571988117,
+      "after": 0.1469709019755868
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (13 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4zo2', '/1/A/401/ZN')"
+      },
+      "/1/A/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4zo2', '/1/A/402/ZN')"
+      },
+      "/1/B/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4zo2', '/1/B/401/ZN')"
+      },
+      "/1/B/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('4zo2', '/1/B/402/ZN')"
+      }
+    }
+  },
+  "5b8d": {
+    "resolution_angstrom": 1.0524312257766724,
+    "rwork": {
+      "before": 0.11934964794151293,
+      "after": 0.11782342294327877
+    },
+    "rfree": {
+      "before": 0.1361533652259326,
+      "after": 0.13643499152959765
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/1301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5b8d', '/1/A/1301/ZN')"
+      },
+      "/1/A/1302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5b8d', '/1/A/1302/ZN')"
+      },
+      "/1/A/1303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5b8d', '/1/A/1303/ZN')"
+      }
+    }
+  },
+  "5br4": {
+    "resolution_angstrom": 0.9087952971458435,
+    "rwork": {
+      "before": 0.10015097630416787,
+      "after": 0.2087327879450598
+    },
+    "rfree": {
+      "before": 0.11859852103701402,
+      "after": 0.21244809391846362
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free increased by 0.0938; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Final R1free deteriorated by more than 0.01 relative to an earlier refined cycle; inspect the cycle trajectory.",
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5br4', '/1/A/401/ZN')"
+      },
+      "/1/B/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5br4', '/1/B/401/ZN')"
+      }
+    }
+  },
+  "5doh": {
+    "resolution_angstrom": 1.0500013828277588,
+    "rwork": {
+      "before": 0.1321967777687982,
+      "after": 0.129274278691893
+    },
+    "rfree": {
+      "before": 0.157582514918536,
+      "after": 0.15484166684457742
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5doh', '/1/A/301/ZN')"
+      },
+      "/1/B/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5doh', '/1/B/301/ZN')"
+      }
+    }
+  },
+  "5e7w": {
+    "resolution_angstrom": 0.9518637657165527,
+    "rwork": {
+      "before": 0.10277021671337024,
+      "after": 0.10862102210032086
+    },
+    "rfree": {
+      "before": 0.13218984421187951,
+      "after": 0.13206005418879715
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/B/100/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5e7w', '/1/B/100/ZN')"
+      },
+      "/1/D/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5e7w', '/1/D/202/ZN')"
+      }
+    }
+  },
+  "5fbf": {
+    "resolution_angstrom": 1.0400055646896362,
+    "rwork": {
+      "before": 0.1083696494301885,
+      "after": 0.10649781030299375
+    },
+    "rfree": {
+      "before": 0.12104181868563181,
+      "after": 0.12406730473916863
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (15 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5fbf', '/1/A/401/ZN')"
+      },
+      "/1/A/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5fbf', '/1/A/402/ZN')"
+      },
+      "/1/A/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5fbf', '/1/A/403/ZN')"
+      }
+    }
+  },
+  "5fi3": {
+    "resolution_angstrom": 1.050093412399292,
+    "rwork": {
+      "before": 0.1149384130060165,
+      "after": 0.11799224322127293
+    },
+    "rfree": {
+      "before": 0.13473467738719547,
+      "after": 0.13706052143942923
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5fi3', '/1/A/402/ZN')"
+      },
+      "/1/A/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5fi3', '/1/A/403/ZN')"
+      },
+      "/1/B/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5fi3', '/1/B/401/ZN')"
+      },
+      "/1/B/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5fi3', '/1/B/403/ZN')"
+      }
+    }
+  },
+  "5kh9": {
+    "resolution_angstrom": 1.0698966979980469,
+    "rwork": {
+      "before": 0.12407902873070999,
+      "after": 0.12027582485037053
+    },
+    "rfree": {
+      "before": 0.14078846564787967,
+      "after": 0.1380946204937997
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/1301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5kh9', '/1/A/1301/ZN')"
+      },
+      "/1/A/1302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5kh9', '/1/A/1302/ZN')"
+      },
+      "/1/A/1303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5kh9', '/1/A/1303/ZN')"
+      }
+    }
+  },
+  "5ljq": {
+    "resolution_angstrom": 1.0505331754684448,
+    "rwork": {
+      "before": 0.1337699284210256,
+      "after": 0.12227654961969966
+    },
+    "rfree": {
+      "before": 0.14881575861344096,
+      "after": 0.13981157522234472
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5ljq', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "5ljt": {
+    "resolution_angstrom": 1.0015404224395752,
+    "rwork": {
+      "before": 0.13826906784521786,
+      "after": 0.12446369772201789
+    },
+    "rfree": {
+      "before": 0.15793815219483673,
+      "after": 0.14588128997099872
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5ljt', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "5ll8": {
+    "resolution_angstrom": 1.0297214984893799,
+    "rwork": {
+      "before": 0.12393215326270955,
+      "after": 0.12151092486759574
+    },
+    "rfree": {
+      "before": 0.14500080564505752,
+      "after": 0.1421597944055956
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/305/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5ll8', '/1/A/305/ZN')"
+      }
+    }
+  },
+  "5m2h": {
+    "resolution_angstrom": 0.9500010013580322,
+    "rwork": {
+      "before": 0.10618948664388006,
+      "after": 0.10492029607349852
+    },
+    "rfree": {
+      "before": 0.11743303845734358,
+      "after": 0.1142721539723151
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/103/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5m2h', '/1/A/103/ZN')"
+      }
+    }
+  },
+  "5m2k": {
+    "resolution_angstrom": 1.0000057220458984,
+    "rwork": {
+      "before": 0.16998103296548733,
+      "after": 0.1643684377638194
+    },
+    "rfree": {
+      "before": 0.17724562588477186,
+      "after": 0.1758828034745665
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/B/103/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5m2k', '/1/B/103/ZN')"
+      }
+    }
+  },
+  "5m78": {
+    "resolution_angstrom": 1.0774928331375122,
+    "rwork": {
+      "before": 0.1281591606564449,
+      "after": 0.12285997766073121
+    },
+    "rfree": {
+      "before": 0.14485841046241257,
+      "after": 0.14128690740767252
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5m78', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5ogj": {
+    "resolution_angstrom": 1.0632436275482178,
+    "rwork": {
+      "before": 0.1173240512343673,
+      "after": 0.11726336968102406
+    },
+    "rfree": {
+      "before": 0.1360925968082653,
+      "after": 0.13496484975091771
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5ogj', '/1/A/301/ZN')"
+      },
+      "/1/B/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5ogj', '/1/B/301/ZN')"
+      }
+    }
+  },
+  "5ogo": {
+    "resolution_angstrom": 0.9884839653968811,
+    "rwork": {
+      "before": 0.11127743624077603,
+      "after": 0.10940052908377117
+    },
+    "rfree": {
+      "before": 0.1305494351617695,
+      "after": 0.1286442622375231
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5ogo', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "5onk": {
+    "resolution_angstrom": 1.033033847808838,
+    "rwork": {
+      "before": 0.16592405260359314,
+      "after": 0.1390524383221709
+    },
+    "rfree": {
+      "before": 0.18728637531707773,
+      "after": 0.16254646048780066
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5onk', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "5svy": {
+    "resolution_angstrom": 0.9421269297599792,
+    "rwork": {
+      "before": 0.12263885556337481,
+      "after": 0.11990055906828581
+    },
+    "rfree": {
+      "before": 0.13733775675387205,
+      "after": 0.13639281068797368
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/502/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5svy', '/1/A/502/ZN')"
+      }
+    }
+  },
+  "5tda": {
+    "resolution_angstrom": 0.790099561214447,
+    "rwork": {
+      "before": 0.11310046766206801,
+      "after": 0.1078478408893636
+    },
+    "rfree": {
+      "before": 0.11704055474670456,
+      "after": 0.11283872729150701
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5tda', '/1/A/201/ZN')"
+      },
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5tda', '/1/A/202/ZN')"
+      },
+      "/1/A/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5tda', '/1/A/203/ZN')"
+      }
+    }
+  },
+  "5w0g": {
+    "resolution_angstrom": 1.0710173845291138,
+    "rwork": {
+      "before": 0.1454843235778422,
+      "after": 0.14334191143765426
+    },
+    "rfree": {
+      "before": 0.1646955800689938,
+      "after": 0.1629575087098148
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5w0g', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5w0g', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5xp6": {
+    "resolution_angstrom": 0.9502580761909485,
+    "rwork": {
+      "before": 0.12375952562443314,
+      "after": 0.11283641911259155
+    },
+    "rfree": {
+      "before": 0.1342258853562641,
+      "after": 0.12418028137970413
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5xp6', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5xp6', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5y2r": {
+    "resolution_angstrom": 0.9990481734275818,
+    "rwork": {
+      "before": 0.11434316628529805,
+      "after": 0.11789755802897892
+    },
+    "rfree": {
+      "before": 0.1316044760359772,
+      "after": 0.13332338234606375
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5y2r', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "5y2s": {
+    "resolution_angstrom": 0.8974656462669373,
+    "rwork": {
+      "before": 0.11125279412651283,
+      "after": 0.1166874714782866
+    },
+    "rfree": {
+      "before": 0.12724389653249388,
+      "after": 0.13017302929882418
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5y2s', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "5y46": {
+    "resolution_angstrom": 1.0320117473602295,
+    "rwork": {
+      "before": 0.10715417610706296,
+      "after": 0.108265961068506
+    },
+    "rfree": {
+      "before": 0.12598678050206538,
+      "after": 0.12588564478287645
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (11 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5y46', '/1/A/101/ZN')"
+      },
+      "/1/B/102/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5y46', '/1/B/102/ZN')"
+      }
+    }
+  },
+  "5zge": {
+    "resolution_angstrom": 0.9992558360099792,
+    "rwork": {
+      "before": 0.1261905558792737,
+      "after": 0.12593998257279368
+    },
+    "rfree": {
+      "before": 0.14259575466697208,
+      "after": 0.14225573394100402
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (10 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zge', '/1/A/302/ZN')"
+      },
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zge', '/1/A/303/ZN')"
+      },
+      "/1/B/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zge', '/1/B/301/ZN')"
+      },
+      "/1/B/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zge', '/1/B/303/ZN')"
+      }
+    }
+  },
+  "5zgi": {
+    "resolution_angstrom": 0.9799942374229431,
+    "rwork": {
+      "before": 0.11640213264983489,
+      "after": 0.1089448259593481
+    },
+    "rfree": {
+      "before": 0.13226777015352525,
+      "after": 0.12551722084388847
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgi', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgi', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zgw": {
+    "resolution_angstrom": 0.9499972462654114,
+    "rwork": {
+      "before": 0.12565179267975404,
+      "after": 0.11590729262708643
+    },
+    "rfree": {
+      "before": 0.13762353886357642,
+      "after": 0.1308184053628609
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgw', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgw', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zgx": {
+    "resolution_angstrom": 0.9500235319137573,
+    "rwork": {
+      "before": 0.11453394544642427,
+      "after": 0.11082519909152005
+    },
+    "rfree": {
+      "before": 0.12715668091974877,
+      "after": 0.12350662969557481
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgx', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgx', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zgy": {
+    "resolution_angstrom": 0.9493052363395691,
+    "rwork": {
+      "before": 0.12975681880973083,
+      "after": 0.12127124941790386
+    },
+    "rfree": {
+      "before": 0.14081206534968232,
+      "after": 0.1336347739332171
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgy', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgy', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zgz": {
+    "resolution_angstrom": 0.9499930739402771,
+    "rwork": {
+      "before": 0.1285613155930706,
+      "after": 0.11694665327850132
+    },
+    "rfree": {
+      "before": 0.13444853274671717,
+      "after": 0.12595134353216222
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgz', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zgz', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zh1": {
+    "resolution_angstrom": 1.053986668586731,
+    "rwork": {
+      "before": 0.12676041453700312,
+      "after": 0.12233067680456912
+    },
+    "rfree": {
+      "before": 0.14785473455964593,
+      "after": 0.14297773194668778
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zh1', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zh1', '/1/A/302/ZN')"
+      },
+      "/1/B/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zh1', '/1/B/301/ZN')"
+      },
+      "/1/B/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zh1', '/1/B/302/ZN')"
+      }
+    }
+  },
+  "5zio": {
+    "resolution_angstrom": 0.9799227118492126,
+    "rwork": {
+      "before": 0.12417870455471887,
+      "after": 0.11483605421484047
+    },
+    "rfree": {
+      "before": 0.1382952917827473,
+      "after": 0.12925872661712792
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zio', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zio', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zj1": {
+    "resolution_angstrom": 0.9601882100105286,
+    "rwork": {
+      "before": 0.12275893316624438,
+      "after": 0.11401373190059216
+    },
+    "rfree": {
+      "before": 0.14428258284192336,
+      "after": 0.13581451331964828
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zj1', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zj1', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zj7": {
+    "resolution_angstrom": 0.963405430316925,
+    "rwork": {
+      "before": 0.11520948287946954,
+      "after": 0.11822856871287112
+    },
+    "rfree": {
+      "before": 0.1305717816329003,
+      "after": 0.1336298027449719
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/307/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zj7', '/1/A/307/ZN')"
+      },
+      "/1/A/308/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zj7', '/1/A/308/ZN')"
+      }
+    }
+  },
+  "5zj8": {
+    "resolution_angstrom": 0.96,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zj8', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zj8', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "5zjc": {
+    "resolution_angstrom": 0.96,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zjc', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('5zjc', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "6b00": {
+    "resolution_angstrom": 0.9000086188316345,
+    "rwork": {
+      "before": 0.12191992783168547,
+      "after": 0.12309342452115783
+    },
+    "rfree": {
+      "before": 0.14602952588294038,
+      "after": 0.1445709604540011
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6b00', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "6enp": {
+    "resolution_angstrom": 1.0419036149978638,
+    "rwork": {
+      "before": 0.12603119034255816,
+      "after": 0.12819876970512648
+    },
+    "rfree": {
+      "before": 0.151233223293895,
+      "after": 0.15388371120638022
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/204/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6enp', '/1/A/204/ZN')"
+      }
+    }
+  },
+  "6g3q": {
+    "resolution_angstrom": 1.010000467300415,
+    "rwork": {
+      "before": 0.11209314455080219,
+      "after": 0.10692975609098376
+    },
+    "rfree": {
+      "before": 0.13379207824628747,
+      "after": 0.1268136445204721
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6g3q', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6gdc": {
+    "resolution_angstrom": 1.078749656677246,
+    "rwork": {
+      "before": 0.1186978490703191,
+      "after": 0.11586932823304091
+    },
+    "rfree": {
+      "before": 0.1365703946679883,
+      "after": 0.13425503600518132
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6gdc', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6gm9": {
+    "resolution_angstrom": 1.0894460678100586,
+    "rwork": {
+      "before": 0.10628980301575565,
+      "after": 0.10443987593371434
+    },
+    "rfree": {
+      "before": 0.12124567703363462,
+      "after": 0.12027811026081016
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6gm9', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6hr3": {
+    "resolution_angstrom": 1.0195114612579346,
+    "rwork": {
+      "before": 0.13196092311603114,
+      "after": 0.1251519105486734
+    },
+    "rfree": {
+      "before": 0.1476333682852771,
+      "after": 0.1420204318120736
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6hr3', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6hri": {
+    "resolution_angstrom": 1.033033847808838,
+    "rwork": {
+      "before": 0.17304300797872105,
+      "after": 0.14029561624538742
+    },
+    "rfree": {
+      "before": 0.18921418891022068,
+      "after": 0.16275690393943107
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6hri', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6i0w": {
+    "resolution_angstrom": 1.0401448011398315,
+    "rwork": {
+      "before": 0.12357738042114802,
+      "after": 0.11835874589189158
+    },
+    "rfree": {
+      "before": 0.13714948045688308,
+      "after": 0.1346910245472047
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (10 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6i0w', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6i1u": {
+    "resolution_angstrom": 1.0796054601669312,
+    "rwork": {
+      "before": 0.1188406506460504,
+      "after": 0.11434309471728184
+    },
+    "rfree": {
+      "before": 0.13518659492351584,
+      "after": 0.1328208282496201
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6i1u', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6i3e": {
+    "resolution_angstrom": 1.0695469379425049,
+    "rwork": {
+      "before": 0.13232103764404632,
+      "after": 0.1291807596945527
+    },
+    "rfree": {
+      "before": 0.1503633082304074,
+      "after": 0.14965695218437955
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (27 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6i3e', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6kgi": {
+    "resolution_angstrom": 1.0398404598236084,
+    "rwork": {
+      "before": 0.18519473760659413,
+      "after": 0.16993286190651846
+    },
+    "rfree": {
+      "before": 0.19818665434471772,
+      "after": 0.1845498896179612
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/B/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6kgi', '/1/B/201/ZN')"
+      },
+      "/1/B/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6kgi', '/1/B/202/ZN')"
+      },
+      "/1/B/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6kgi', '/1/B/203/ZN')"
+      }
+    }
+  },
+  "6klz": {
+    "resolution_angstrom": 0.8999103307723999,
+    "rwork": {
+      "before": 0.10796644980792901,
+      "after": 0.11441116063388472
+    },
+    "rfree": {
+      "before": 0.12096404381002887,
+      "after": 0.12639409421494135
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6klz', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6km0": {
+    "resolution_angstrom": 0.9299702048301697,
+    "rwork": {
+      "before": 0.10732055281186216,
+      "after": 0.1108197451448263
+    },
+    "rfree": {
+      "before": 0.12155601941258719,
+      "after": 0.12302175750376579
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6km0', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6km1": {
+    "resolution_angstrom": 1.0499509572982788,
+    "rwork": {
+      "before": 0.10378251429354514,
+      "after": 0.10594251286627622
+    },
+    "rfree": {
+      "before": 0.12227653078492555,
+      "after": 0.12304705360462087
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6km1', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6km2": {
+    "resolution_angstrom": 0.8999084830284119,
+    "rwork": {
+      "before": 0.1096160356559705,
+      "after": 0.11292653328659845
+    },
+    "rfree": {
+      "before": 0.12171366914023649,
+      "after": 0.12292914831085054
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6km2', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6lip": {
+    "resolution_angstrom": 0.98,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6lip', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6lip', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "6liz": {
+    "resolution_angstrom": 1.05,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6liz', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6liz', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "6nj3": {
+    "resolution_angstrom": 1.0100626945495605,
+    "rwork": {
+      "before": 0.0954465789626095,
+      "after": 0.0991070401782555
+    },
+    "rfree": {
+      "before": 0.11974257323753644,
+      "after": 0.1189427599262889
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6nj3', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "6q2y": {
+    "resolution_angstrom": 1.0000125169754028,
+    "rwork": {
+      "before": 0.1595744605131641,
+      "after": 0.13073912821967962
+    },
+    "rfree": {
+      "before": 0.16076103179945628,
+      "after": 0.14404798362518573
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Rfree-Rwork gap increased by 0.0121; exceeds provisional 0.01 review threshold.",
+        "Automatic metal links were added; inspect metal-site restraints (36 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6q2y', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6q2y', '/1/A/302/ZN')"
+      },
+      "/1/B/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6q2y', '/1/B/301/ZN')"
+      },
+      "/1/B/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6q2y', '/1/B/302/ZN')"
+      }
+    }
+  },
+  "6r4z": {
+    "resolution_angstrom": 1.0516711473464966,
+    "rwork": {
+      "before": 0.12893424310581564,
+      "after": 0.12236579200536701
+    },
+    "rfree": {
+      "before": 0.14737948449734745,
+      "after": 0.14157336699684964
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6r4z', '/1/A/301/ZN')"
+      },
+      "/1/B/300/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6r4z', '/1/B/300/ZN')"
+      }
+    }
+  },
+  "6rfh": {
+    "resolution_angstrom": 0.9686819911003113,
+    "rwork": {
+      "before": 0.12281708266181932,
+      "after": 0.11988676769125983
+    },
+    "rfree": {
+      "before": 0.13743382373063195,
+      "after": 0.13422604338840097
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rfh', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rg5": {
+    "resolution_angstrom": 1.0893374681472778,
+    "rwork": {
+      "before": 0.11390254287951727,
+      "after": 0.11103615277896296
+    },
+    "rfree": {
+      "before": 0.12993901470688501,
+      "after": 0.12805295196426136
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rg5', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rh4": {
+    "resolution_angstrom": 0.9484916925430298,
+    "rwork": {
+      "before": 0.10699214260028514,
+      "after": 0.10480942065824897
+    },
+    "rfree": {
+      "before": 0.11988604368019797,
+      "after": 0.1183031084036367
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rh4', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rig": {
+    "resolution_angstrom": 0.9993498921394348,
+    "rwork": {
+      "before": 0.12184977779184253,
+      "after": 0.12150950886761583
+    },
+    "rfree": {
+      "before": 0.1381599993720803,
+      "after": 0.13633053612367238
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (10 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rig', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rit": {
+    "resolution_angstrom": 1.0065497159957886,
+    "rwork": {
+      "before": 0.13346312087863044,
+      "after": 0.13237240151893867
+    },
+    "rfree": {
+      "before": 0.14807750766071637,
+      "after": 0.1461216805673323
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/304/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rit', '/1/A/304/ZN')"
+      }
+    }
+  },
+  "6rjj": {
+    "resolution_angstrom": 1.0563410520553589,
+    "rwork": {
+      "before": 0.13530489406330665,
+      "after": 0.13347361420815307
+    },
+    "rfree": {
+      "before": 0.1484383330804557,
+      "after": 0.1471860899989274
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rjj', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rkn": {
+    "resolution_angstrom": 0.9594731330871582,
+    "rwork": {
+      "before": 0.11029715955199432,
+      "after": 0.1099952978176155
+    },
+    "rfree": {
+      "before": 0.1253889569168052,
+      "after": 0.12452096973552652
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rkn', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rl9": {
+    "resolution_angstrom": 0.9995288252830505,
+    "rwork": {
+      "before": 0.1200549177901353,
+      "after": 0.11816485462885808
+    },
+    "rfree": {
+      "before": 0.13176619640996878,
+      "after": 0.1301366814470102
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (10 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rl9', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rnp": {
+    "resolution_angstrom": 1.0699406862258911,
+    "rwork": {
+      "before": 0.12905227007228434,
+      "after": 0.12646045450472007
+    },
+    "rfree": {
+      "before": 0.14588861836503605,
+      "after": 0.14436087660797972
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rnp', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rob": {
+    "resolution_angstrom": 0.929388165473938,
+    "rwork": {
+      "before": 0.11356504479049781,
+      "after": 0.11221127681401911
+    },
+    "rfree": {
+      "before": 0.12162703768354081,
+      "after": 0.12059237341394313
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rob', '/1/A/303/ZN')"
+      }
+    }
+  },
+  "6roe": {
+    "resolution_angstrom": 0.9393273591995239,
+    "rwork": {
+      "before": 0.11262600797594181,
+      "after": 0.11021455958110947
+    },
+    "rfree": {
+      "before": 0.12077018200322333,
+      "after": 0.11739882515774037
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/304/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6roe', '/1/A/304/ZN')"
+      }
+    }
+  },
+  "6rqi": {
+    "resolution_angstrom": 0.949592113494873,
+    "rwork": {
+      "before": 0.11835726408369601,
+      "after": 0.11702313425027552
+    },
+    "rfree": {
+      "before": 0.13198998295556594,
+      "after": 0.13075532028253195
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rqi', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rs5": {
+    "resolution_angstrom": 1.0697064399719238,
+    "rwork": {
+      "before": 0.12170887040707318,
+      "after": 0.1193426706128081
+    },
+    "rfree": {
+      "before": 0.13658164207520757,
+      "after": 0.13523587334166923
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rs5', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rsz": {
+    "resolution_angstrom": 1.089220404624939,
+    "rwork": {
+      "before": 0.12586080968674324,
+      "after": 0.1204347569906755
+    },
+    "rfree": {
+      "before": 0.13097121254642421,
+      "after": 0.13044688325695727
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rsz', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6rzx": {
+    "resolution_angstrom": 0.9989796876907349,
+    "rwork": {
+      "before": 0.12989286630853272,
+      "after": 0.12803922580410426
+    },
+    "rfree": {
+      "before": 0.1522425456199975,
+      "after": 0.14930686517085623
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6rzx', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6s9z": {
+    "resolution_angstrom": 0.9497570395469666,
+    "rwork": {
+      "before": 0.1223484594179834,
+      "after": 0.1194060039018608
+    },
+    "rfree": {
+      "before": 0.1374969400444412,
+      "after": 0.13516878204837474
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (20 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6s9z', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "6sac": {
+    "resolution_angstrom": 1.019517421722412,
+    "rwork": {
+      "before": 0.1289707631579152,
+      "after": 0.12624252802372404
+    },
+    "rfree": {
+      "before": 0.14471225207347496,
+      "after": 0.14277519173906345
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (18 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sac', '/1/A/303/ZN')"
+      }
+    }
+  },
+  "6say": {
+    "resolution_angstrom": 0.9522637128829956,
+    "rwork": {
+      "before": 0.1255244912385224,
+      "after": 0.1225129469783955
+    },
+    "rfree": {
+      "before": 0.14018284564139477,
+      "after": 0.1384060426790591
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6say', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sbh": {
+    "resolution_angstrom": 0.9496878385543823,
+    "rwork": {
+      "before": 0.12199349059617881,
+      "after": 0.11888779692800394
+    },
+    "rfree": {
+      "before": 0.1341048171673751,
+      "after": 0.13184217198911116
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sbh', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sbl": {
+    "resolution_angstrom": 0.9395102262496948,
+    "rwork": {
+      "before": 0.12567952064372215,
+      "after": 0.12109490581411453
+    },
+    "rfree": {
+      "before": 0.13778149613527577,
+      "after": 0.13394184588261554
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (19 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/304/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sbl', '/1/A/304/ZN')"
+      }
+    }
+  },
+  "6sbm": {
+    "resolution_angstrom": 0.949346125125885,
+    "rwork": {
+      "before": 0.12127859618935505,
+      "after": 0.11819532780493025
+    },
+    "rfree": {
+      "before": 0.1329065178564596,
+      "after": 0.1303602888481824
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (20 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sbm', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sd7": {
+    "resolution_angstrom": 1.049046516418457,
+    "rwork": {
+      "before": 0.1271882803506351,
+      "after": 0.12432924195589547
+    },
+    "rfree": {
+      "before": 0.1425242363481207,
+      "after": 0.13992951115486713
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sd7', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sdh": {
+    "resolution_angstrom": 1.0393308401107788,
+    "rwork": {
+      "before": 0.13843349117411094,
+      "after": 0.13479200536903066
+    },
+    "rfree": {
+      "before": 0.15576781714946678,
+      "after": 0.1525396615659416
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sdh', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sdi": {
+    "resolution_angstrom": 1.0289864540100098,
+    "rwork": {
+      "before": 0.13141951941463242,
+      "after": 0.12912312235828463
+    },
+    "rfree": {
+      "before": 0.15234534127196078,
+      "after": 0.14952922612544
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sdi', '/1/A/303/ZN')"
+      }
+    }
+  },
+  "6sdj": {
+    "resolution_angstrom": 1.019647240638733,
+    "rwork": {
+      "before": 0.1293919911138951,
+      "after": 0.12755763889096103
+    },
+    "rfree": {
+      "before": 0.14091644818699,
+      "after": 0.1391223152508115
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (12 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sdj', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sdl": {
+    "resolution_angstrom": 1.0796481370925903,
+    "rwork": {
+      "before": 0.13996183641872909,
+      "after": 0.13713281178138478
+    },
+    "rfree": {
+      "before": 0.15664031860671865,
+      "after": 0.155259767501981
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (12 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sdl', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sfq": {
+    "resolution_angstrom": 0.9993347525596619,
+    "rwork": {
+      "before": 0.12997005852781532,
+      "after": 0.12765135239669226
+    },
+    "rfree": {
+      "before": 0.14772585801308302,
+      "after": 0.14534615452605218
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (12 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sfq', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sfu": {
+    "resolution_angstrom": 1.0385690927505493,
+    "rwork": {
+      "before": 0.13309837373893957,
+      "after": 0.12964471699841917
+    },
+    "rfree": {
+      "before": 0.14599096496393632,
+      "after": 0.1427577192843598
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (15 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sfu', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6sg6": {
+    "resolution_angstrom": 0.9796851873397827,
+    "rwork": {
+      "before": 0.12539119168750257,
+      "after": 0.12304191713234011
+    },
+    "rfree": {
+      "before": 0.1385476367957744,
+      "after": 0.1354881406169853
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (12 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6sg6', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6t81": {
+    "resolution_angstrom": 0.9800379276275635,
+    "rwork": {
+      "before": 0.1361514461627499,
+      "after": 0.13158383608634291
+    },
+    "rfree": {
+      "before": 0.1618250135164949,
+      "after": 0.1566225485393149
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (9 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6t81', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6tm9": {
+    "resolution_angstrom": 1.0700021982192993,
+    "rwork": {
+      "before": 0.1258035405605495,
+      "after": 0.11776747911821722
+    },
+    "rfree": {
+      "before": 0.1409514660831557,
+      "after": 0.1333235694147213
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6tm9', '/1/A/402/ZN')"
+      },
+      "/1/A/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6tm9', '/1/A/403/ZN')"
+      }
+    }
+  },
+  "6tve": {
+    "resolution_angstrom": 1.0512582063674927,
+    "rwork": {
+      "before": 0.10800602267884735,
+      "after": 0.1036129382960458
+    },
+    "rfree": {
+      "before": 0.12079449766837269,
+      "after": 0.11692003543878797
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (14 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/P/602/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6tve', '/1/P/602/ZN')"
+      },
+      "/1/P/603/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6tve', '/1/P/603/ZN')"
+      }
+    }
+  },
+  "6twt": {
+    "resolution_angstrom": 0.9507920742034912,
+    "rwork": {
+      "before": 0.10842065772865225,
+      "after": 0.10773635421877285
+    },
+    "rfree": {
+      "before": 0.12595902192368677,
+      "after": 0.12572178337944945
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (49 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6twt', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6twt', '/1/A/302/ZN')"
+      },
+      "/1/B/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6twt', '/1/B/302/ZN')"
+      },
+      "/1/B/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6twt', '/1/B/303/ZN')"
+      }
+    }
+  },
+  "6ufa": {
+    "resolution_angstrom": 0.7699289321899414,
+    "rwork": {
+      "before": 0.12611399399162299,
+      "after": 0.15483771027983248
+    },
+    "rfree": {
+      "before": 0.13212642057425783,
+      "after": 0.16107291641671023
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Rfree increased by 0.0289; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Final Rfree deteriorated by more than 0.01 relative to an earlier refined cycle; inspect the cycle trajectory.",
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6ufa', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "6ugb": {
+    "resolution_angstrom": 0.9502986073493958,
+    "rwork": {
+      "before": 0.15542489330309434,
+      "after": 0.15681435635592483
+    },
+    "rfree": {
+      "before": 0.16012927730769144,
+      "after": 0.1520379759203577
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/B/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6ugb', '/1/B/101/ZN')"
+      }
+    }
+  },
+  "6v1m": {
+    "resolution_angstrom": 1.0500048398971558,
+    "rwork": {
+      "before": 0.13142361070422373,
+      "after": 0.12508620723093872
+    },
+    "rfree": {
+      "before": 0.14528804405979523,
+      "after": 0.14045826477121773
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (5 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6v1m', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6v1m', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "6xxt": {
+    "resolution_angstrom": 1.0488227605819702,
+    "rwork": {
+      "before": 0.1323758131429526,
+      "after": 0.21278188160672265
+    },
+    "rfree": {
+      "before": 0.14464365012299882,
+      "after": 0.21591446204357884
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free increased by 0.0713; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Final R1free deteriorated by more than 0.01 relative to an earlier refined cycle; inspect the cycle trajectory.",
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/X/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6xxt', '/1/X/301/ZN')"
+      }
+    }
+  },
+  "6y4e": {
+    "resolution_angstrom": 1.0200002193450928,
+    "rwork": {
+      "before": 0.10006033907842649,
+      "after": 0.0965355419138536
+    },
+    "rfree": {
+      "before": 0.11900245998852464,
+      "after": 0.11688737270977177
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6y4e', '/1/A/201/ZN')"
+      }
+    }
+  },
+  "6yoo": {
+    "resolution_angstrom": 1.0600106716156006,
+    "rwork": {
+      "before": 0.13524460479873163,
+      "after": 0.12684341726968906
+    },
+    "rfree": {
+      "before": 0.14819048296988738,
+      "after": 0.13980538452098543
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yoo', '/1/A/203/ZN')"
+      },
+      "/1/A/204/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yoo', '/1/A/204/ZN')"
+      }
+    }
+  },
+  "6yzk": {
+    "resolution_angstrom": 0.9892440438270569,
+    "rwork": {
+      "before": 0.12636837802706802,
+      "after": 0.11994375837598996
+    },
+    "rfree": {
+      "before": 0.14293909325124302,
+      "after": 0.13699449666592564
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yzk', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6yzn": {
+    "resolution_angstrom": 0.9499048590660095,
+    "rwork": {
+      "before": 0.13757401096659308,
+      "after": 0.13184178128951105
+    },
+    "rfree": {
+      "before": 0.15032907422224653,
+      "after": 0.1459247986885805
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yzn', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6yzq": {
+    "resolution_angstrom": 1.0444215536117554,
+    "rwork": {
+      "before": 0.13708630909420194,
+      "after": 0.13613317771510794
+    },
+    "rfree": {
+      "before": 0.1580614701044433,
+      "after": 0.1581880783014625
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yzq', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6yzs": {
+    "resolution_angstrom": 1.0489447116851807,
+    "rwork": {
+      "before": 0.14383656093005087,
+      "after": 0.13999055846705433
+    },
+    "rfree": {
+      "before": 0.17997425779707898,
+      "after": 0.1765681219636615
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yzs', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6yzt": {
+    "resolution_angstrom": 1.0506304502487183,
+    "rwork": {
+      "before": 0.21322055046287924,
+      "after": 0.23961437937721164
+    },
+    "rfree": {
+      "before": 0.23703121578174913,
+      "after": 0.26359050681494406
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Rfree increased by 0.0266; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Final Rfree deteriorated by more than 0.01 relative to an earlier refined cycle; inspect the cycle trajectory.",
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yzt', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6yzu": {
+    "resolution_angstrom": 0.9997127652168274,
+    "rwork": {
+      "before": 0.12807213269384657,
+      "after": 0.1250007037739029
+    },
+    "rfree": {
+      "before": 0.1417312471289819,
+      "after": 0.13917609216347723
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yzu', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6yzw": {
+    "resolution_angstrom": 1.030039668083191,
+    "rwork": {
+      "before": 0.13045163532966025,
+      "after": 0.12721932555698795
+    },
+    "rfree": {
+      "before": 0.15656226281990634,
+      "after": 0.15390113253392812
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6yzw', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6z04": {
+    "resolution_angstrom": 1.0473601818084717,
+    "rwork": {
+      "before": 0.14607259558146912,
+      "after": 0.1404439008697839
+    },
+    "rfree": {
+      "before": 0.16214724972265052,
+      "after": 0.1589604075922356
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6z04', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "6zpa": {
+    "resolution_angstrom": 0.8600055575370789,
+    "rwork": {
+      "before": 0.12219795862187073,
+      "after": 0.11370959478579773
+    },
+    "rfree": {
+      "before": 0.12650718185905638,
+      "after": 0.12080760503697387
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('6zpa', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7aez": {
+    "resolution_angstrom": 1.0184261798858643,
+    "rwork": {
+      "before": 0.10206035568924456,
+      "after": 0.09565686045523424
+    },
+    "rfree": {
+      "before": 0.11268086519376212,
+      "after": 0.10673154746942402
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7aez', '/1/A/302/ZN')"
+      },
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7aez', '/1/A/303/ZN')"
+      }
+    }
+  },
+  "7h2v": {
+    "resolution_angstrom": 1.05,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h2v', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7h2y": {
+    "resolution_angstrom": 1.06,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h2y', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7h2z": {
+    "resolution_angstrom": 1.04,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h2z', '/1/A/203/ZN')"
+      }
+    }
+  },
+  "7h33": {
+    "resolution_angstrom": 1.04,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/203/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h33', '/1/A/203/ZN')"
+      }
+    }
+  },
+  "7h3c": {
+    "resolution_angstrom": 1.07,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h3c', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7h3i": {
+    "resolution_angstrom": 1.06,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h3i', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7h3q": {
+    "resolution_angstrom": 1.05,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h3q', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7h3r": {
+    "resolution_angstrom": 1.06,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h3r', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7h47": {
+    "resolution_angstrom": 1.01,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h47', '/1/A/202/ZN')"
+      }
+    }
+  },
+  "7h50": {
+    "resolution_angstrom": 1.06,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h50', '/1/A/201/ZN')"
+      },
+      "/1/B/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h50', '/1/B/202/ZN')"
+      }
+    }
+  },
+  "7h51": {
+    "resolution_angstrom": 1.05,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/202/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h51', '/1/A/202/ZN')"
+      },
+      "/1/B/201/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7h51', '/1/B/201/ZN')"
+      }
+    }
+  },
+  "7onv": {
+    "resolution_angstrom": 1.0403887033462524,
+    "rwork": {
+      "before": 0.188560395284717,
+      "after": 0.16323840417903385
+    },
+    "rfree": {
+      "before": 0.2051258879625361,
+      "after": 0.18692904327223697
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7onv', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "7oym": {
+    "resolution_angstrom": 0.9782308340072632,
+    "rwork": {
+      "before": 0.20762437504003323,
+      "after": 0.14757145476088832
+    },
+    "rfree": {
+      "before": 0.22719241944281218,
+      "after": 0.17010956152310136
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7oym', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "7oyn": {
+    "resolution_angstrom": 0.9775518178939819,
+    "rwork": {
+      "before": 0.12184891109012297,
+      "after": 0.11908478850103159
+    },
+    "rfree": {
+      "before": 0.13667014029605046,
+      "after": 0.13565507178874117
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7oyn', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "7oyo": {
+    "resolution_angstrom": 1.029135823249817,
+    "rwork": {
+      "before": 0.2316567009810545,
+      "after": 0.13721071481766434
+    },
+    "rfree": {
+      "before": 0.23972544891803116,
+      "after": 0.16232734305319502
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Rfree-Rwork gap increased by 0.0170; exceeds provisional 0.01 review threshold.",
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7oyo', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "7oyp": {
+    "resolution_angstrom": 1.0491228103637695,
+    "rwork": {
+      "before": 0.13925593173367867,
+      "after": 0.11938661794540435
+    },
+    "rfree": {
+      "before": 0.14974310862672663,
+      "after": 0.13702640912436315
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7oyp', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "7qta": {
+    "resolution_angstrom": 1.059999942779541,
+    "rwork": {
+      "before": 0.10924082777116097,
+      "after": 0.10688182698793816
+    },
+    "rfree": {
+      "before": 0.11365091943588951,
+      "after": 0.12278767237206717
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "R1free-R1work gap increased by 0.0115; exceeds provisional 0.01 review threshold.",
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (41 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qta', '/1/A/401/ZN')"
+      },
+      "/1/A/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qta', '/1/A/402/ZN')"
+      },
+      "/1/A/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qta', '/1/A/403/ZN')"
+      },
+      "/1/B/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qta', '/1/B/401/ZN')"
+      },
+      "/1/B/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qta', '/1/B/402/ZN')"
+      },
+      "/1/B/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qta', '/1/B/403/ZN')"
+      }
+    }
+  },
+  "7qtb": {
+    "resolution_angstrom": 1.0400060415267944,
+    "rwork": {
+      "before": 0.09997675353343845,
+      "after": 0.09839118254759587
+    },
+    "rfree": {
+      "before": 0.10214130490968654,
+      "after": 0.10963068136473732
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (65 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qtb', '/1/A/401/ZN')"
+      },
+      "/1/A/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qtb', '/1/A/402/ZN')"
+      },
+      "/1/A/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qtb', '/1/A/403/ZN')"
+      },
+      "/1/B/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qtb', '/1/B/401/ZN')"
+      },
+      "/1/B/402/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qtb', '/1/B/402/ZN')"
+      },
+      "/1/B/403/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7qtb', '/1/B/403/ZN')"
+      }
+    }
+  },
+  "7u5x": {
+    "resolution_angstrom": 1.0401313304901123,
+    "rwork": {
+      "before": 0.14183377183810947,
+      "after": 0.1277975201022539
+    },
+    "rfree": {
+      "before": 0.1594728063628295,
+      "after": 0.15030321024123827
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/300/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7u5x', '/1/A/300/ZN')"
+      }
+    }
+  },
+  "7uox": {
+    "resolution_angstrom": 0.9901777505874634,
+    "rwork": {
+      "before": 0.13177497637044852,
+      "after": 0.10709971515951963
+    },
+    "rfree": {
+      "before": 0.1413626298570466,
+      "after": 0.12088787484699774
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (35 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uox', '/1/A/303/ZN')"
+      },
+      "/1/A/304/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uox', '/1/A/304/ZN')"
+      },
+      "/1/B/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uox', '/1/B/302/ZN')"
+      },
+      "/1/B/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uox', '/1/B/303/ZN')"
+      }
+    }
+  },
+  "7uya": {
+    "resolution_angstrom": 1.0100045204162598,
+    "rwork": {
+      "before": 0.15533976886771558,
+      "after": 0.13502656010969682
+    },
+    "rfree": {
+      "before": 0.16546755748000205,
+      "after": 0.15064460382016684
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uya', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uya', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "7uyc": {
+    "resolution_angstrom": 1.0209996700286865,
+    "rwork": {
+      "before": 0.14398585964535504,
+      "after": 0.12296207040544882
+    },
+    "rfree": {
+      "before": 0.15160662125757074,
+      "after": 0.13729656964156894
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (11 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyc', '/1/A/302/ZN')"
+      },
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyc', '/1/A/303/ZN')"
+      }
+    }
+  },
+  "7uyd": {
+    "resolution_angstrom": 1.0000001192092896,
+    "rwork": {
+      "before": 0.14004027445927048,
+      "after": 0.11751413915483723
+    },
+    "rfree": {
+      "before": 0.15182608888324384,
+      "after": 0.13415426048707735
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (12 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/308/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyd', '/1/A/308/ZN')"
+      },
+      "/1/A/309/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyd', '/1/A/309/ZN')"
+      },
+      "/1/A/310/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyd', '/1/A/310/ZN')"
+      },
+      "/1/B/308/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyd', '/1/B/308/ZN')"
+      },
+      "/1/B/309/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyd', '/1/B/309/ZN')"
+      },
+      "/1/B/310/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('7uyd', '/1/B/310/ZN')"
+      }
+    }
+  },
+  "8axy": {
+    "resolution_angstrom": 1.05,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Expected one merged reflection block; select a dataset manually.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8axy', '/1/A/303/ZN')"
+      }
+    }
+  },
+  "8bzz": {
+    "resolution_angstrom": 1.0685714483261108,
+    "rwork": {
+      "before": 0.13074797849434683,
+      "after": 0.1260954822230899
+    },
+    "rfree": {
+      "before": 0.15324860646234947,
+      "after": 0.1490571387145795
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/AAA/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8bzz', '/1/AAA/302/ZN')"
+      }
+    }
+  },
+  "8cr4": {
+    "resolution_angstrom": 0.9100009202957153,
+    "rwork": {
+      "before": 0.1962452507059887,
+      "after": 0.1853975438190793
+    },
+    "rfree": {
+      "before": 0.20962308722790715,
+      "after": 0.20262739883504371
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (8 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/401/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8cr4', '/1/A/401/ZN')"
+      }
+    }
+  },
+  "8kce": {
+    "resolution_angstrom": 1.05,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "[WinError 5] Access is denied: 'C:\\\\Users\\\\Maxim\\\\Desktop\\\\zn_analysis\\\\data\\\\results\\\\coot_review\\\\tmpnqx14lv8.json.part' -> 'C:\\\\Users\\\\Maxim\\\\Desktop\\\\zn_analysis\\\\data\\\\results\\\\coot_review\\\\site_reviews.json'",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8kce', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "8oke": {
+    "resolution_angstrom": 1.0500367879867554,
+    "rwork": {
+      "before": 0.14567972032873927,
+      "after": 0.14201870492714214
+    },
+    "rfree": {
+      "before": 0.1741577999303535,
+      "after": 0.17211517621718836
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8oke', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "8okq": {
+    "resolution_angstrom": 0.999943733215332,
+    "rwork": {
+      "before": 0.21430699097871575,
+      "after": 0.16362712977244037
+    },
+    "rfree": {
+      "before": 0.2212313212742178,
+      "after": 0.1740836630607404
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8okq', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "8p92": {
+    "resolution_angstrom": 1.0400006771087646,
+    "rwork": {
+      "before": 0.12987037795381165,
+      "after": 0.1259768122791427
+    },
+    "rfree": {
+      "before": 0.1251899789398235,
+      "after": 0.1303997592375174
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8p92', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8p92', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "8p9q": {
+    "resolution_angstrom": 1.0800182819366455,
+    "rwork": {
+      "before": 0.13014294109363678,
+      "after": 0.12762888482663282
+    },
+    "rfree": {
+      "before": 0.12492475495639173,
+      "after": 0.13001623851077015
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8p9q', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8p9q', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "8pa3": {
+    "resolution_angstrom": 1.0700266361236572,
+    "rwork": {
+      "before": 0.1371345971406157,
+      "after": 0.13594816480191388
+    },
+    "rfree": {
+      "before": 0.13323035524879184,
+      "after": 0.1378329219459566
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8pa3', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8pa3', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "8pgp": {
+    "resolution_angstrom": 0.9700045585632324,
+    "rwork": {
+      "before": 0.12906325735166188,
+      "after": 0.12562076270192885
+    },
+    "rfree": {
+      "before": 0.1315885383711457,
+      "after": 0.13474673921845365
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8pgp', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8pgp', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "8qh8": {
+    "resolution_angstrom": 1.04,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "The read operation timed out",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8qh8', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "8rou": {
+    "resolution_angstrom": 1.0814744234085083,
+    "rwork": {
+      "before": 0.11303453214455729,
+      "after": 0.11285653143475412
+    },
+    "rfree": {
+      "before": 0.13472758213331232,
+      "after": 0.13539631771828953
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8rou', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "8row": {
+    "resolution_angstrom": 1.050238013267517,
+    "rwork": {
+      "before": 0.11368829795585435,
+      "after": 0.11267162203404146
+    },
+    "rfree": {
+      "before": 0.1338765723013496,
+      "after": 0.13400992760861644
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (2 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('8row', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "9ecs": {
+    "resolution_angstrom": 0.9931461215019226,
+    "rwork": {
+      "before": 0.1039781998095666,
+      "after": 0.09632211501735358
+    },
+    "rfree": {
+      "before": 0.11480461472377865,
+      "after": 0.1080421627611152
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9ecs', '/1/A/301/ZN')"
+      },
+      "/1/A/302/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9ecs', '/1/A/302/ZN')"
+      }
+    }
+  },
+  "9gfw": {
+    "resolution_angstrom": 1.0691771507263184,
+    "rwork": {
+      "before": 0.13922024648802314,
+      "after": 0.1351064262789856
+    },
+    "rfree": {
+      "before": 0.16007834047783695,
+      "after": 0.1560646805025221
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/301/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9gfw', '/1/A/301/ZN')"
+      }
+    }
+  },
+  "9hj4": {
+    "resolution_angstrom": 1.0561621189117432,
+    "rwork": {
+      "before": 0.1268256075265279,
+      "after": 0.1139746287487479
+    },
+    "rfree": {
+      "before": 0.1413474238820209,
+      "after": 0.13069834584904969
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (14 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/601/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9hj4', '/1/A/601/ZN')"
+      },
+      "/1/A/602/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9hj4', '/1/A/602/ZN')"
+      }
+    }
+  },
+  "9mfj": {
+    "resolution_angstrom": 0.8800018429756165,
+    "rwork": {
+      "before": 0.0847686497815318,
+      "after": 0.07937865948072911
+    },
+    "rfree": {
+      "before": 0.0858417321771329,
+      "after": 0.0825408742020296
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (1 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/B/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9mfj', '/1/B/101/ZN')"
+      }
+    }
+  },
+  "9rfm": {
+    "resolution_angstrom": 1.0499998331069946,
+    "rwork": {
+      "before": 0.10169575194801646,
+      "after": 0.10023343905909149
+    },
+    "rfree": {
+      "before": 0.12088046480862864,
+      "after": 0.11861708131837896
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (4 log occurrences).",
+        "Log mentions unknown ligands/ad-hoc restraints; inspect ligand restraints."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/303/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9rfm', '/1/A/303/ZN')"
+      },
+      "/1/A/304/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9rfm', '/1/A/304/ZN')"
+      }
+    }
+  },
+  "9rje": {
+    "resolution_angstrom": 1.0600310564041138,
+    "rwork": {
+      "before": 0.13675446672772076,
+      "after": 0.12960061399189743
+    },
+    "rfree": {
+      "before": 0.15433262260584893,
+      "after": 0.14597130191464341
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Automatic metal links were added; inspect metal-site restraints (20 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/407/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9rje', '/1/A/407/ZN')"
+      }
+    }
+  },
+  "9sa1": {
+    "resolution_angstrom": 1.0560764074325562,
+    "rwork": {
+      "before": 0.1194612203056107,
+      "after": 0.12068561057749366
+    },
+    "rfree": {
+      "before": 0.16550461478157205,
+      "after": 0.16533792236144168
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Deposited maps unavailable: HTTP Error 500: 500 Service unavailable (with message)",
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences)."
+      ],
+      "r_statistic": "R1"
+    },
+    "sites": {
+      "/1/A/501/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9sa1', '/1/A/501/ZN')"
+      },
+      "/1/A/502/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9sa1', '/1/A/502/ZN')"
+      },
+      "/1/B/501/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9sa1', '/1/B/501/ZN')"
+      },
+      "/1/B/502/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9sa1', '/1/B/502/ZN')"
+      }
+    }
+  },
+  "9xzu": {
+    "resolution_angstrom": 0.8248131275177002,
+    "rwork": {
+      "before": 0.12872330975315568,
+      "after": 0.12504149326110456
+    },
+    "rfree": {
+      "before": 0.1459730039695755,
+      "after": 0.14411981818704994
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9xzu', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y00": {
+    "resolution_angstrom": 0.8319221138954163,
+    "rwork": {
+      "before": 0.10994310004705912,
+      "after": 0.11123905210987885
+    },
+    "rfree": {
+      "before": 0.1190121084503647,
+      "after": 0.12038249621994866
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (5 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y00', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y0y": {
+    "resolution_angstrom": 0.851514458656311,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "[WinError 5] Access is denied: 'C:\\\\Users\\\\Maxim\\\\Desktop\\\\zn_analysis\\\\data\\\\results\\\\coot_review\\\\tmp_6ofrht3.json.part' -> 'C:\\\\Users\\\\Maxim\\\\Desktop\\\\zn_analysis\\\\data\\\\results\\\\coot_review\\\\site_reviews.json'",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y0y', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y0z": {
+    "resolution_angstrom": 0.8615959882736206,
+    "rwork": {
+      "before": 0.1345984023437101,
+      "after": 0.18051817470149964
+    },
+    "rfree": {
+      "before": 0.14881272972115916,
+      "after": 0.1899909111724026
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Rfree increased by 0.0412; exceeds provisional 0.01 (1 percentage point) review threshold.",
+        "Optimizer reported 'function not minimised' (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y0z', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y11": {
+    "resolution_angstrom": 0.91,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y11', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y1u": {
+    "resolution_angstrom": 0.9799693822860718,
+    "rwork": {
+      "before": 0.12467845648298605,
+      "after": 0.1243629066047671
+    },
+    "rfree": {
+      "before": 0.1468682469243277,
+      "after": 0.1456312848407703
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (3 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y1u', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y28": {
+    "resolution_angstrom": 1.01,
+    "rwork": {
+      "before": null,
+      "after": null
+    },
+    "rfree": {
+      "before": null,
+      "after": null
+    },
+    "refinement": {
+      "error": "Invalid deposited free flags. Resolve explicitly; flags were not replaced or removed.",
+      "warnings": [],
+      "r_statistic": null
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y28', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y29": {
+    "resolution_angstrom": 1.0849663019180298,
+    "rwork": {
+      "before": 0.12351316611240654,
+      "after": 0.12297083510114423
+    },
+    "rfree": {
+      "before": 0.1449951131469586,
+      "after": 0.1440648412081964
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (2 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y29', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9y2e": {
+    "resolution_angstrom": 0.7836264967918396,
+    "rwork": {
+      "before": 0.13191931292062983,
+      "after": 0.1327526597402606
+    },
+    "rfree": {
+      "before": 0.13867288634842814,
+      "after": 0.13828010178362407
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Optimizer reported 'function not minimised' (4 log occurrences).",
+        "Likelihood worsened after ML parameter optimization (3 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (6 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9y2e', '/1/A/101/ZN')"
+      }
+    }
+  },
+  "9zdi": {
+    "resolution_angstrom": 1.0190492868423462,
+    "rwork": {
+      "before": 0.1506310613800015,
+      "after": 0.14875299265063036
+    },
+    "rfree": {
+      "before": 0.17982886936956763,
+      "after": 0.17937650493543697
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (1 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9zdi', '/1/A/101/ZN')"
+      },
+      "/1/B/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9zdi', '/1/B/101/ZN')"
+      }
+    }
+  },
+  "9zdo": {
+    "resolution_angstrom": 0.8416047692298889,
+    "rwork": {
+      "before": 0.13967620626917343,
+      "after": 0.14065057429836703
+    },
+    "rfree": {
+      "before": 0.15644269154588097,
+      "after": 0.15379826223406368
+    },
+    "refinement": {
+      "error": null,
+      "warnings": [
+        "Likelihood worsened after ML parameter optimization (2 log occurrences).",
+        "Automatic metal links were added; inspect metal-site restraints (18 log occurrences)."
+      ],
+      "r_statistic": "R"
+    },
+    "sites": {
+      "/1/A/101/ZN": {
+        "label": "unreviewed",
+        "notes": "",
+        "coot_command": "review_refined_site('9zdo', '/1/A/101/ZN')"
+      }
+    }
+  }
+}

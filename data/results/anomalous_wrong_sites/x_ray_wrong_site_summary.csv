@@ -1,0 +1,13 @@
+group,pdbs,sites
+X-ray wrong sites,71,98
+X-ray with anomalous columns,21,29
+X-ray with usable anomalous-map inputs,21,29
+X-ray without usable anomalous-map inputs,48,67
+X-ray anomalous-input availability unknown,2,2
+X-ray with prepared inputs,21,29
+X-ray preparation failed,0,0
+X-ray with FAN map,21,29
+X-ray with DELFAN map,21,29
+X-ray with FAN target statistics,21,29
+X-ray with DELFAN target statistics,21,29
+X-ray analysis failed,0,0

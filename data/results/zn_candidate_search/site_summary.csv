@@ -1,0 +1,4 @@
+group,pdbs,sites_counted,pdbs_anomalous_available,sites_anomalous_available,pdbs_anomalous_unavailable,sites_anomalous_unavailable,pdbs_anomalous_unknown,sites_anomalous_unknown,pdbs_with_unknown_site_count
+Wrong-site review cases,71,98,21,29,48,67,2,2,0
+Searched unreviewed sites,234,385,42,90,192,295,0,0,0
+Combined,305,483,63,119,240,362,2,2,0

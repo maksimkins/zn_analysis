@@ -1,0 +1,5 @@
+metric,wrong_baseline,final_review_target,candidate_pool_target,collected,remaining,target_met,stop_reason,resolution_cutoff_angstrom
+pdbs,71,71,142,234,0,True,targets_met,1.2
+sites,98,98,196,385,0,True,targets_met,1.2
+anomalous_input_pdbs,21,21,42,42,0,True,targets_met,1.2
+anomalous_input_sites,29,29,58,90,0,True,targets_met,1.2

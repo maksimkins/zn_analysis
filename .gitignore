@@ -9,8 +9,8 @@ txts/
 
 docs/
 tmp/
-data/
 scripts/tests/results/
+plans/
 
 __pycache__/
 *.py[cod]
