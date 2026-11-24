@@ -60,3 +60,32 @@ def sample_density_on_shell(
         count=theta.size,
     )
 
+
+def sample_density_in_ball(
+    grid: gemmi.FloatGrid | gemmi.Ccp4Map,
+    center: gemmi.Position,
+    radius: float,
+    *,
+    n_radial: int,
+    n_polar: int,
+    n_azimuth: int,
+) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
+    """Return unit-ball XYZ points, map density values, and unit-ball volume deltas."""
+    if not np.isfinite(radius) or radius <= 0:
+        raise ValueError("Ball radius must be finite and positive.")
+    if isinstance(n_radial, (bool, np.bool_)) or not isinstance(n_radial, (int, np.integer)) or n_radial < 1:
+        raise ValueError("n_radial must be a positive integer.")
+
+    thetas, phis, solid_angle_deltas = spherical_quadrature(n_polar, n_azimuth)
+    # u = r / radius; dV = u^2 du dOmega on the unit ball.
+    nodes, deltas = roots_legendre(n_radial)
+    u = (nodes + 1) / 2
+    x = u[:, None] * (np.sin(thetas) * np.cos(phis))
+    y = u[:, None] * (np.sin(thetas) * np.sin(phis))
+    z = u[:, None] * np.cos(thetas)
+    density = np.stack([
+        sample_density_on_shell(grid, center, radius * node, thetas, phis) for node in u
+    ])
+    points = np.column_stack((x.ravel(), y.ravel(), z.ravel()))
+    volume_deltas = (deltas * u**2 / 2)[:, None] * solid_angle_deltas
+    return points, density.ravel(), volume_deltas.ravel()
