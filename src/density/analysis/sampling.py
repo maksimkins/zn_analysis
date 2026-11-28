@@ -1,5 +1,5 @@
 from collections.abc import Iterable, Mapping
-from typing import Any
+from typing import Any, Literal
 
 import gemmi
 import numpy as np
@@ -17,9 +17,21 @@ def sample_density_at_atoms(grid: gemmi.FloatGrid | gemmi.Ccp4Map, atom_details:
     return { atom_key: sample_density_at_position(grid, atom_details[atom_key].pos) for atom_key in selected_keys}
 
 
-def sample_density_at_position(grid: gemmi.FloatGrid | gemmi.Ccp4Map, position: gemmi.Position) -> float:
-    
-    if isinstance(grid, gemmi.FloatGrid): return float(grid.interpolate_value(position))
+def sample_density_at_position(
+    grid: gemmi.FloatGrid | gemmi.Ccp4Map,
+    position: gemmi.Position,
+    *,
+    order: Literal[1, 3] = 1,
+) -> float:
+    """Interpolate at a Cartesian position using linear (1) or cubic (3) sampling.
+
+    Full-cell FloatGrid maps are periodic.
+    Positions outside a cropped
+    -- cryo-EM map return NaN.
+    """
+    if isinstance(order, (bool, np.bool_)) or not isinstance(order, (int, np.integer)) or order not in (1, 3): raise ValueError("Interpolation order must be 1 (linear) or 3 (cubic).")
+
+    if isinstance(grid, gemmi.FloatGrid): return float(grid.interpolate_value(position, int(order)))
 
     origin, spacing = cryo_em_map_geometry(grid)
     values = grid.grid.array
@@ -27,7 +39,7 @@ def sample_density_at_position(grid: gemmi.FloatGrid | gemmi.Ccp4Map, position: 
 
     if any(index < 0 or index > size - 1 for index, size in zip(coordinates, values.shape)): return float("nan")
     
-    return float(ndimage.map_coordinates(values, np.array(coordinates)[:, None], order=1, mode="constant", cval=np.nan)[0])
+    return float(ndimage.map_coordinates(values, np.array(coordinates)[:, None], order=int(order), mode="constant", cval=np.nan)[0])
 
 
 def sample_fields_at_atoms_nearest(
