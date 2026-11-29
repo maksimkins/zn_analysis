@@ -20,8 +20,7 @@ def sample_density_at_atoms(grid: gemmi.FloatGrid | gemmi.Ccp4Map, atom_details:
 def sample_density_at_position(
     grid: gemmi.FloatGrid | gemmi.Ccp4Map,
     position: gemmi.Position,
-    *,
-    order: Literal[1, 3] = 1,
+    order: Literal[1, 3] = 1
 ) -> float:
     """Interpolate at a Cartesian position using linear (1) or cubic (3) sampling.
 
@@ -30,7 +29,6 @@ def sample_density_at_position(
     -- cryo-EM map return NaN.
     """
     if isinstance(order, (bool, np.bool_)) or not isinstance(order, (int, np.integer)) or order not in (1, 3): raise ValueError("Interpolation order must be 1 (linear) or 3 (cubic).")
-
     if isinstance(grid, gemmi.FloatGrid): return float(grid.interpolate_value(position, int(order)))
 
     origin, spacing = cryo_em_map_geometry(grid)

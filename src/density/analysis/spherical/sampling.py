@@ -6,65 +6,54 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.special import roots_legendre
 
+from s2fft.sampling import s2_samples
+
 from ..sampling import sample_density_at_position
 
 
+def gl_radial_quadrature(r: float, n_shells: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
+    """Return Gauss–Legendre radii in angstroms and weights for dr on [0, r]."""
+    if not np.isfinite(r) or r <= 0: raise ValueError("radius must be finite and positive.")
+    if isinstance(n_shells, (bool, np.bool_)) or not isinstance(n_shells, (int, np.integer)) or n_shells < 1: raise ValueError("n_shells must be a positive integer.")
 
-def sample_voxels_in_ball(grid: gemmi.FloatGrid, center: gemmi.Position, 
-    radius: float, boundary_subdivisions: int = 4,
-) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
-    """Return Cartesian offsets (angstroms), grid densities, and volumes (angstroms cubed).
+    nodes, weights = roots_legendre(int(n_shells))
+    half_radius = r / 2
 
-    The grid must cover a complete periodic unit cell. 
-    Each value represents its centered voxel. 
-    At the boundary, split that voxel into equal subcells and return the in-ball midpoints with the original voxel's density.
-    """
-    if not isinstance(grid, gemmi.FloatGrid): raise TypeError("Direct voxel sampling requires a full-cell Gemmi FloatGrid.")
-    if not np.isfinite(radius) or radius <= 0: raise ValueError("Ball radius must be finite and positive.")
-    if (isinstance(boundary_subdivisions, (bool, np.bool_)) or not isinstance(boundary_subdivisions, (int, np.integer)) or boundary_subdivisions < 1): raise ValueError("boundary_subdivisions must be a positive integer.")
+    return half_radius * (nodes + 1), half_radius * weights
 
-    #unit_cell to the actual distances between cells
-    values = grid.array
-    shape = np.array(values.shape)
-    axes = np.asarray(grid.unit_cell.orth.mat) / shape
-    voxel_volume = grid.unit_cell.volume / int(np.prod(shape))
-    center_xyz = np.array([center.x, center.y, center.z])
+
+def sample_density_on_shells(
+    grid: gemmi.FloatGrid,
+    center: gemmi.Position,
+    radii: NDArray[np.float64],
+    l_max: int,
+    order: Literal[1, 3] = 1
+) -> NDArray[np.float64]:
+    """Sample a full periodic cell on S2FFTgrid in radius, theta, phi order."""
+    if not isinstance(grid, gemmi.FloatGrid): raise TypeError("Shell sampling requires a full-cell Gemmi FloatGrid.")
+    if min(grid.nu, grid.nv, grid.nw) < 1 or not np.isfinite(grid.unit_cell.volume) or grid.unit_cell.volume <= 0: raise ValueError("Expected a nonempty grid with a valid unit cell.")
+    if not np.isfinite([center.x, center.y, center.z]).all(): raise ValueError("center must have finite Cartesian coordinates.")
+    if radii.ndim != 1 or not radii.size or not np.isfinite(radii).all() or np.any(radii < 0): raise ValueError("radii must be a nonempty one-dimensional array of finite nonnegative values.")
+    if isinstance(l_max, (bool, np.bool_)) or not isinstance(l_max, (int, np.integer)) or l_max < 0: raise ValueError("l_max must be a nonnegative integer.")
+
     
-    if not np.isfinite(center_xyz).all() or not np.isfinite(voxel_volume) or voxel_volume <= 0: raise ValueError("Expected a finite center and a valid unit cell.")
+    bandlimit = int(l_max) + 1
+    theta = s2_samples.thetas(bandlimit, sampling="gl") # gauss–legendre 
+    phi = s2_samples.phis_equiang(bandlimit, sampling="gl") # gauss–legendre 
+    sin_theta = np.sin(theta)[:, None]
+    directions = np.stack((
+        sin_theta * np.cos(phi),
+        sin_theta * np.sin(phi),
+        np.broadcast_to(np.cos(theta)[:, None], (theta.size, phi.size))
+    ), axis=-1)
 
-    # grid to indices and offsets
-    inverse = np.linalg.inv(axes)
-    center_index = inverse @ center_xyz
-    extent = radius * np.linalg.norm(inverse, axis=1) + 0.5
-    lower = np.ceil(center_index - extent).astype(int)
-    upper = np.floor(center_index + extent).astype(int)
-    indices = np.stack(np.meshgrid(
-        *(np.arange(lo, hi + 1) for lo, hi in zip(lower, upper)), indexing="ij",
-    ), axis=-1).reshape(-1, 3)
-    offsets = (indices - center_index) @ axes.T
+    samples = np.empty((radii.size, theta.size, phi.size), dtype=np.float64)
+    for index, radius in enumerate(radii):
+        for t, p in np.ndindex(theta.size, phi.size):
+            x, y, z = radius * directions[t, p]
+            position = gemmi.Position(center.x + x, center.y + y, center.z + z)
+            samples[index, t, p] = sample_density_at_position(grid, position, order=order)
 
-    # getting the distances froom the center and boundary
-    corners = np.array(list(product((-0.5, 0.5), repeat=3))) @ axes.T
-    reach = np.linalg.norm(corners, axis=1).max()
-    distances = np.linalg.norm(offsets, axis=1)
-    interior = distances + reach <= radius
-    boundary = ~interior & (distances < radius + reach)
+    return samples
 
-    # getting indices of the voxels
-    density = values[tuple((indices % shape).T)].astype(np.float64)
-    points = [offsets[interior]]
-    samples = [density[interior]]
-    volumes = [np.full(interior.sum(), voxel_volume)]
 
-    steps = (np.arange(boundary_subdivisions) + 0.5) / boundary_subdivisions - 0.5
-    subcell_offsets = np.array(list(product(steps, repeat=3))) @ axes.T
-    subcell_volume = voxel_volume / boundary_subdivisions**3
-    for offset, value in zip(offsets[boundary], density[boundary]):
-        candidates = offset + subcell_offsets
-        inside = candidates[np.einsum("ij,ij->i", candidates, candidates) <= radius**2]
-        if len(inside):
-            points.append(inside)
-            samples.append(np.full(len(inside), value))
-            volumes.append(np.full(len(inside), subcell_volume))
-
-    return np.concatenate(points), np.concatenate(samples), np.concatenate(volumes)
