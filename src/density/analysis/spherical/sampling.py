@@ -1,3 +1,4 @@
+from itertools import product
 from typing import Literal
 
 import gemmi
@@ -8,58 +9,62 @@ from scipy.special import roots_legendre
 from ..sampling import sample_density_at_position
 
 
-def spherical_quadrature(n_polar: int, n_azimuth: int) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
-    """Return flattened polar angles, azimuths and solid-angle deltas.
 
-    Angles are in radians and deltas are in steradians. 
-    Polar integration uses Gauss-Legendre nodes in cos(theta). 
-    Azimuth samples are evenly spaced.
+def sample_voxels_in_ball(grid: gemmi.FloatGrid, center: gemmi.Position, 
+    radius: float, boundary_subdivisions: int = 4,
+) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]:
+    """Return Cartesian offsets (angstroms), grid densities, and volumes (angstroms cubed).
+
+    The grid must cover a complete periodic unit cell. 
+    Each value represents its centered voxel. 
+    At the boundary, split that voxel into equal subcells and return the in-ball midpoints with the original voxel's density.
     """
-    for count in (n_polar, n_azimuth):
-        if isinstance(count, (bool, np.bool_)) or not isinstance(count, (int, np.integer)) or count < 1:
-            raise ValueError("Angular sample counts must be positive integers.")
+    if not isinstance(grid, gemmi.FloatGrid): raise TypeError("Direct voxel sampling requires a full-cell Gemmi FloatGrid.")
+    if not np.isfinite(radius) or radius <= 0: raise ValueError("Ball radius must be finite and positive.")
+    if (isinstance(boundary_subdivisions, (bool, np.bool_)) or not isinstance(boundary_subdivisions, (int, np.integer)) or boundary_subdivisions < 1): raise ValueError("boundary_subdivisions must be a positive integer.")
 
-    # u = cos(theta), the solid-angle integral uses du dphi.
-    cos_theta, polar_deltas = roots_legendre(n_polar)
-    delta_phi = 2 * np.pi / n_azimuth
-    theta = np.repeat(np.arccos(cos_theta), n_azimuth)
-    phi = np.tile(delta_phi * np.arange(n_azimuth), n_polar)
-    solid_angle_deltas = np.repeat(polar_deltas * delta_phi, n_azimuth)
+    #unit_cell to the actual distances between cells
+    values = grid.array
+    shape = np.array(values.shape)
+    axes = np.asarray(grid.unit_cell.orth.mat) / shape
+    voxel_volume = grid.unit_cell.volume / int(np.prod(shape))
+    center_xyz = np.array([center.x, center.y, center.z])
+    
+    if not np.isfinite(center_xyz).all() or not np.isfinite(voxel_volume) or voxel_volume <= 0: raise ValueError("Expected a finite center and a valid unit cell.")
 
-    return theta, phi, solid_angle_deltas
+    # grid to indices and offsets
+    inverse = np.linalg.inv(axes)
+    center_index = inverse @ center_xyz
+    extent = radius * np.linalg.norm(inverse, axis=1) + 0.5
+    lower = np.ceil(center_index - extent).astype(int)
+    upper = np.floor(center_index + extent).astype(int)
+    indices = np.stack(np.meshgrid(
+        *(np.arange(lo, hi + 1) for lo, hi in zip(lower, upper)), indexing="ij",
+    ), axis=-1).reshape(-1, 3)
+    offsets = (indices - center_index) @ axes.T
 
+    # getting the distances froom the center and boundary
+    corners = np.array(list(product((-0.5, 0.5), repeat=3))) @ axes.T
+    reach = np.linalg.norm(corners, axis=1).max()
+    distances = np.linalg.norm(offsets, axis=1)
+    interior = distances + reach <= radius
+    boundary = ~interior & (distances < radius + reach)
 
-def sample_density_on_shell(
-    grid: gemmi.FloatGrid | gemmi.Ccp4Map,
-    center: gemmi.Position,
-    radius: float,
-    theta: NDArray[np.float64],
-    phi: NDArray[np.float64],
-    order: Literal[1, 3] = 1,
-) -> NDArray[np.float64]:
-    """Return real-space map values in the input direction order.
+    # getting indices of the voxels
+    density = values[tuple((indices % shape).T)].astype(np.float64)
+    points = [offsets[interior]]
+    samples = [density[interior]]
+    volumes = [np.full(interior.sum(), voxel_volume)]
 
-    Center and radius are in angstroms. 
-    The angle arrays give one polar angle and azimuth per sample in radians. 
-    Samples outside a nonperiodic map return NaN through the shared map interpolator.
-    """
-    if not np.isfinite(radius) or radius <= 0: raise ValueError("Shell radius must be finite and positive.")
+    steps = (np.arange(boundary_subdivisions) + 0.5) / boundary_subdivisions - 0.5
+    subcell_offsets = np.array(list(product(steps, repeat=3))) @ axes.T
+    subcell_volume = voxel_volume / boundary_subdivisions**3
+    for offset, value in zip(offsets[boundary], density[boundary]):
+        candidates = offset + subcell_offsets
+        inside = candidates[np.einsum("ij,ij->i", candidates, candidates) <= radius**2]
+        if len(inside):
+            points.append(inside)
+            samples.append(np.full(len(inside), value))
+            volumes.append(np.full(len(inside), subcell_volume))
 
-    theta = np.asarray(theta, dtype=np.float64)
-    phi = np.asarray(phi, dtype=np.float64)
-
-    if theta.ndim != 1 or theta.size == 0 or theta.shape != phi.shape: raise ValueError("Angles must be nonempty one-dimensional arrays of matching shape.")
-    if not np.isfinite(theta).all() or not np.isfinite(phi).all(): raise ValueError("Shell angles must be finite.")
-
-    # position = center + radius * (sin(theta) cos(phi), sin(theta) sin(phi), cos(theta))
-    sin_theta = np.sin(theta)
-    x = center.x + radius * sin_theta * np.cos(phi)
-    y = center.y + radius * sin_theta * np.sin(phi)
-    z = center.z + radius * np.cos(theta)
-
-    return np.fromiter(
-        (sample_density_at_position(grid, gemmi.Position(a, b, c), order=order) for a, b, c in zip(x, y, z)),
-        dtype=np.float64,
-        count=theta.size,
-    )
-
+    return np.concatenate(points), np.concatenate(samples), np.concatenate(volumes)
