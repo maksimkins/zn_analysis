@@ -1,7 +1,10 @@
-﻿import numpy as np
+import jax
+import jax.numpy as jnp
+import numpy as np
 from numpy.typing import NDArray
 from scipy.optimize import brentq
 from scipy.special import spherical_jn
+from s2fft.precompute_transforms import construct, spherical
 
 
 def dirichlet_boundary_conditions(radius: float, l_max: int, n_radial: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
@@ -48,3 +51,34 @@ def evaluate_radial_basis(radii: NDArray[np.float64], wavenumbers: NDArray[np.fl
     arguments = radii[:, None, None] * wavenumbers
 
     return spherical_jn(degrees, arguments)
+
+def project_shells_to_fourier_bessel_basis(
+    shell_samples: NDArray[np.float64],
+    radii: NDArray[np.float64],
+    radial_weights: NDArray[np.float64],
+    wavenumbers: NDArray[np.float64],
+    squared_norms: NDArray[np.float64],
+) -> jax.Array:
+    """Project real GL shell samples to orthogonal basis (Bessel functions).
+
+    Shell samples are indexed by radius, theta, and phi (from sample_density_on_shells).
+    Radial weights integrate dr and are paired with radii (from gl_radial_quadrature).
+    Wavenumbers and squared norms are indexed by degree and radial mode (from dirichlet_boundary_conditions).
+
+    The complex result is indexed by degree, centered angular order and radial mode. 
+    """
+    radial_basis = evaluate_radial_basis(radii, wavenumbers)
+    bandlimit = wavenumbers.shape[0]
+    shell_shape = (radii.size, bandlimit, 2 * bandlimit - 1)
+    if not radii.size or shell_samples.shape != shell_shape: raise ValueError(f"Expected nonempty GL shell samples with shape {shell_shape}.")
+    if not np.isrealobj(shell_samples) or not np.isfinite(shell_samples).all(): raise ValueError("Shell samples must be real and finite.")
+    if radial_weights.shape != radii.shape or not np.isfinite(radial_weights).all() or np.any(radial_weights <= 0): raise ValueError("Expected finite positive radial weights paired with the radii.")
+    if squared_norms.shape != wavenumbers.shape or not np.isfinite(squared_norms).all() or np.any(squared_norms <= 0): raise ValueError("Expected finite positive squared norms paired with the wavenumbers.")
+
+    kernel = construct.spin_spherical_kernel_jax(bandlimit, spin=0, sampling="gl", reality=True)
+    angular = jax.vmap(lambda shell: spherical.forward(
+        shell, bandlimit, spin=0, kernel=kernel, sampling="gl", reality=True, method="jax",
+    ))(jnp.asarray(shell_samples))
+
+    radial_factors = (radial_weights * radii**2)[:, None, None] * radial_basis / squared_norms
+    return jnp.einsum("qlm,qln->lmn", angular, radial_factors)
