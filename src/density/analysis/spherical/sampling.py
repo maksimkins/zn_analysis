@@ -1,4 +1,3 @@
-from itertools import product
 from typing import Literal
 
 import gemmi
@@ -7,8 +6,6 @@ from numpy.typing import NDArray
 from scipy.special import roots_legendre
 
 from s2fft.sampling import s2_samples
-
-from ..sampling import sample_density_at_position
 
 
 def gl_radial_quadrature(r: float, n_shells: int) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
@@ -29,14 +26,24 @@ def sample_density_on_shells(
     l_max: int,
     order: Literal[1, 3] = 1
 ) -> NDArray[np.float64]:
-    """Sample a full periodic cell on S2FFTgrid in radius, theta, phi order."""
+    """Return real density samples on concentric Gauss-Legendre shells.
+
+    The center is a Cartesian position and the radii r_q are in angstroms.
+    The angular grid uses S2FFT bandlimit L = l_max + 1. 
+    The interpolation order is 1 for linear or 3 for cubic sampling on the periodic cell.
+
+    The float64 output has shape (n_shells, L, 2 * L - 1). Entry [q, t, p]
+    is the density at center + r_q * direction(theta_t, phi_p).
+
+    Interpolating one array of positions per shell replaces calls for individual points and bounds the coordinate buffer to one shell.
+    """
     if not isinstance(grid, gemmi.FloatGrid): raise TypeError("Shell sampling requires a full-cell Gemmi FloatGrid.")
     if min(grid.nu, grid.nv, grid.nw) < 1 or not np.isfinite(grid.unit_cell.volume) or grid.unit_cell.volume <= 0: raise ValueError("Expected a nonempty grid with a valid unit cell.")
     if not np.isfinite([center.x, center.y, center.z]).all(): raise ValueError("center must have finite Cartesian coordinates.")
     if radii.ndim != 1 or not radii.size or not np.isfinite(radii).all() or np.any(radii < 0): raise ValueError("radii must be a nonempty one-dimensional array of finite nonnegative values.")
     if isinstance(l_max, (bool, np.bool_)) or not isinstance(l_max, (int, np.integer)) or l_max < 0: raise ValueError("l_max must be a nonnegative integer.")
+    if isinstance(order, (bool, np.bool_)) or not isinstance(order, (int, np.integer)) or order not in (1, 3): raise ValueError("Interpolation order must be 1 (linear) or 3 (cubic).")
 
-    
     bandlimit = int(l_max) + 1
     theta = s2_samples.thetas(bandlimit, sampling="gl") # gauss–legendre 
     phi = s2_samples.phis_equiang(bandlimit, sampling="gl") # gauss–legendre 
@@ -47,12 +54,13 @@ def sample_density_on_shells(
         np.broadcast_to(np.cos(theta)[:, None], (theta.size, phi.size))
     ), axis=-1)
 
+    center_xyz = np.array([center.x, center.y, center.z])
+    directions = directions.reshape(-1, 3)
     samples = np.empty((radii.size, theta.size, phi.size), dtype=np.float64)
     for index, radius in enumerate(radii):
-        for t, p in np.ndindex(theta.size, phi.size):
-            x, y, z = radius * directions[t, p]
-            position = gemmi.Position(center.x + x, center.y + y, center.z + z)
-            samples[index, t, p] = sample_density_at_position(grid, position, order=order)
+        positions = center_xyz + radius * directions
+        values = grid.interpolate_position_array(positions, order=int(order))
+        samples[index] = values.reshape(theta.size, phi.size)
 
     return samples
 

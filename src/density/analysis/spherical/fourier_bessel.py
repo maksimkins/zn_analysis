@@ -84,28 +84,27 @@ def project_shells_to_fourier_bessel_basis(
     return jnp.einsum("qlm,qln->lmn", angular, radial_factors)
 
 
-def reconstruct_shells_from_fourier_bessel_basis(
-    coefficients: jax.Array,
-    radii: NDArray[np.float64],
-    wavenumbers: NDArray[np.float64],
-) -> jax.Array:
-    """Reconstruct real density on GL shells.
-
-    
-    Pass real-density coefficients in the layout returned by projection (from the project_shells_to_fourier_bessel_basis).
-    The result is indexed by radius, polar angle, and azimuth.
-    """
-    radial_basis = evaluate_radial_basis(radii, wavenumbers)
-    bandlimit, n_radial = wavenumbers.shape
-    coefficient_shape = (bandlimit, 2 * bandlimit - 1, n_radial)
-
-    if coefficients.shape != coefficient_shape or not np.isfinite(coefficients).all(): raise ValueError(f"Expected finite coefficients with shape {coefficient_shape}.")
-    if not radii.size: raise ValueError("Expected at least one radius.")
-
-    angular = jnp.einsum("lmn,qln->qlm", coefficients, radial_basis)
-    kernel = construct.spin_spherical_kernel_jax(
-        bandlimit, spin=0, sampling="gl", reality=True, forward=False,
-    )
-    return jax.vmap(lambda shell: spherical.inverse(
-        shell, bandlimit, spin=0, kernel=kernel, sampling="gl", reality=True, method="jax",
-    ))(angular)
+# def reconstruct_shells_from_fourier_bessel_basis(
+#     coefficients: jax.Array,
+#     radii: NDArray[np.float64],
+#     wavenumbers: NDArray[np.float64],
+# ) -> jax.Array:
+#     """Reconstruct real density on GL shells.
+# 
+#     Pass real-density coefficients in the layout returned by projection (from the project_shells_to_fourier_bessel_basis).
+#     The result is indexed by radius, polar angle, and azimuth.
+#     """
+#     radial_basis = evaluate_radial_basis(radii, wavenumbers)
+#     bandlimit, n_radial = wavenumbers.shape
+#     coefficient_shape = (bandlimit, 2 * bandlimit - 1, n_radial)
+# 
+#     if coefficients.shape != coefficient_shape or not np.isfinite(coefficients).all(): raise ValueError(f"Expected finite coefficients with shape {coefficient_shape}.")
+#     if not radii.size: raise ValueError("Expected at least one radius.")
+# 
+#     angular = jnp.einsum("lmn,qln->qlm", coefficients, radial_basis)
+#     kernel = construct.spin_spherical_kernel_jax(
+#         bandlimit, spin=0, sampling="gl", reality=True, forward=False,
+#     )
+#     return jax.vmap(lambda shell: spherical.inverse(
+#         shell, bandlimit, spin=0, kernel=kernel, sampling="gl", reality=True, method="jax",
+#     ))(angular)
