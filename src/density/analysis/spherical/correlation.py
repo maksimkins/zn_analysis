@@ -2,7 +2,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 from numpy.typing import NDArray
-from s2fft.utils.rotation import generate_rotate_dls
+
+from .wigner import conjugate_wigner_matrices
 
 
 def radial_correlation_matrices(
@@ -12,7 +13,7 @@ def radial_correlation_matrices(
 ) -> jax.Array:
     """Compute radial correlation matrices (H[l, m, m_prime]).
 
-    Both coefficient arrays must use the same Fourier–Bessel basis and have shape [L, 2*L-1, n_radial]. Angular orders are centered at L-1.
+    Both coefficient arrays must use the same FourierвЂ“Bessel basis and have shape [L, 2*L-1, n_radial]. Angular orders are centered at L-1.
     Pass squared norms N[l, n] (from dirichlet_boundary_conditions)
     """
     if reference.ndim != 3 or reference.shape != moving.shape: raise ValueError("Expected matching coefficient arrays indexed by degree, order, and radial mode.")
@@ -43,12 +44,18 @@ def fourier_bessel_correlation(
     n_orders = 2 * bandlimit - 1
     
     if radial_matrices.shape[1:] != (n_orders, n_orders) or not np.isfinite(radial_matrices).all():raise ValueError("Expected finite radial correlation matrices with shape [L, 2*L-1, 2*L-1].")
-    if np.shape(zyz_angles) != (3,) or not np.isfinite(zyz_angles).all():raise ValueError("Expected three finite ZYZ angles in radians.")
+    wigner = conjugate_wigner_matrices(bandlimit, zyz_angles)
+    return rotational_correlation(radial_matrices, wigner)
 
-    alpha, beta, gamma = map(float, zyz_angles)
-    small_d = generate_rotate_dls(bandlimit, beta)
-    orders = jnp.arange(1 - bandlimit, bandlimit)
-    alpha_phase = jnp.exp(1j * orders * alpha)
-    gamma_phase = jnp.exp(1j * orders * gamma)
 
-    return jnp.einsum("lmk,lmk,m,k->", radial_matrices, small_d, alpha_phase, gamma_phase).real
+def rotational_correlation(radial_matrices: jax.Array | NDArray, conjugate_wigner: jax.Array | NDArray) -> jax.Array | np.floating:
+    """Contract H with the conjugated Wigner matrices for one rotation, Eq. (22)."""
+    xp = np if isinstance(conjugate_wigner, np.ndarray) else jnp
+    return xp.einsum("lmk,lmk->", radial_matrices, conjugate_wigner).real
+
+
+def rotational_correlation_gradient(
+    radial_matrices: NDArray, conjugate_wigner: NDArray, generators: NDArray,
+) -> NDArray[np.float64]:
+    """Differentiate the overlap along the three local rotation axes."""
+    return np.einsum("lmk,lmj,iljk->i", radial_matrices, conjugate_wigner, generators).real
