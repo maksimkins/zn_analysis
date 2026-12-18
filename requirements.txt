@@ -2,6 +2,7 @@
 gemmi
 ipykernel
 ipython
+jax
 matplotlib
 numpy
 pandas
