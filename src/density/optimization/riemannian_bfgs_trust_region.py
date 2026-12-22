@@ -26,7 +26,8 @@ def _bfgs_trust_region_step(
         eigenval, eigenvec = np.linalg.eigh(inverse_hessian)
         inv_eigenval = 1 / eigenval
         proj_grad = eigenvec.T @ gradient
-        boundary = float(np.linalg.norm(proj_grad / (inv_eigenval + shift)) - radius)
+        def boundary(shift: float) -> float:
+            return float(np.linalg.norm(proj_grad / (inv_eigenval + shift)) - radius)
         upper = np.linalg.norm(gradient) / radius
         shift = brentq(boundary, 0, upper)
         step = -eigenvec @ (proj_grad / (inv_eigenval + shift))
