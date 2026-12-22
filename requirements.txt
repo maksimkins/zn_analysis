@@ -11,6 +11,7 @@ s2fft
 scipy>=1.15
 servalcat
 tqdm
+git+https://github.com/Lekaveh/MetalCoordAnalysis.git
 
 # Coot provides its own Python module. The MetalCoord batch script expects
 # the metalCoord executable on PATH.
