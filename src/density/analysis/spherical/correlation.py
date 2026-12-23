@@ -58,4 +58,5 @@ def rotational_correlation_gradient(
     radial_matrices: NDArray, conjugate_wigner: NDArray, generators: NDArray,
 ) -> NDArray[np.float64]:
     """Differentiate the overlap along the three local rotation axes."""
-    return np.einsum("lmk,lmj,iljk->i", radial_matrices, conjugate_wigner, generators).real
+    product = conjugate_wigner.swapaxes(1, 2) @ radial_matrices
+    return np.einsum("ljk,iljk->i", product, generators).real

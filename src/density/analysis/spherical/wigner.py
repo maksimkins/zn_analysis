@@ -1,8 +1,21 @@
+from functools import partial
+
 import jax
 import jax.numpy as jnp
 import numpy as np
 from numpy.typing import NDArray
-from s2fft.utils.rotation import generate_rotate_dls
+from s2fft.recursions.risbo_jax import compute_full
+
+
+@partial(jax.jit, static_argnums=(0,))
+def reduced_wigner_matrices(bandlimit: int, beta: float) -> jax.Array:
+    """Keep beta dynamic so new BFGS angles reuse the compiled S2FFT recurrence."""
+    plane = jnp.zeros((2 * bandlimit - 1, 2 * bandlimit - 1), dtype=jnp.float64)
+    planes = []
+    for degree in range(bandlimit):
+        plane = compute_full(plane, beta, bandlimit, degree)
+        planes.append(plane)
+    return jnp.stack(planes)
 
 
 def conjugate_wigner_matrices(
@@ -14,7 +27,7 @@ def conjugate_wigner_matrices(
     if np.shape(zyz_angles) != (3,) or not np.isfinite(zyz_angles).all(): raise ValueError("Expected three finite ZYZ angles in radians.")
     
     alpha, beta, gamma = map(float, zyz_angles)
-    small_d = generate_rotate_dls(bandlimit, beta)
+    small_d = reduced_wigner_matrices(bandlimit, beta)
     orders = jnp.arange(1 - bandlimit, bandlimit)
     
     return small_d * jnp.exp(1j * alpha * orders[:, None]) * jnp.exp(1j * gamma * orders)

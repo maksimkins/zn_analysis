@@ -1,7 +1,9 @@
 import jax
 import jax.numpy as jnp
 import numpy as np
-from s2fft.utils.rotation import generate_rotate_dls
+from scipy.ndimage import maximum_filter
+from scipy.spatial.transform import Rotation
+from ..analysis.spherical.wigner import reduced_wigner_matrices
 
 
 def fft_global_rotational_search(
@@ -35,7 +37,7 @@ def fft_global_rotational_search(
 
     slices = []
     for angle in beta:
-        small_d = generate_rotate_dls(bandlimit, float(angle))
+        small_d = reduced_wigner_matrices(bandlimit, float(angle))
         modes = jnp.einsum("lmk,lmk->mk", radial_matrices, small_d)
         modes = 0.5 * (modes + modes[::-1, ::-1].conj())
         spectrum = jnp.zeros((n_alpha, n_gamma // 2 + 1), dtype=modes.dtype)
@@ -43,3 +45,28 @@ def fft_global_rotational_search(
         slices.append(jnp.fft.irfft2(spectrum, s=(n_alpha, n_gamma), norm="forward"))
 
     return jnp.stack(slices, axis=1), (alpha, beta, gamma)
+
+ 
+def select_rotation_peaks(
+    scores: np.ndarray,
+    axes: tuple[np.ndarray, np.ndarray, np.ndarray],
+    n_peaks: int = 10,
+    separation_deg: float = 12.0,
+    exclude_identity: bool = False,
+) -> list[tuple[tuple[int, int, int], Rotation]]:
+    """Select the strongest distinct FFT maxima in the scorer's ZYZ convention."""
+    maxima = maximum_filter(scores, size=3, mode=("wrap", "nearest", "wrap"))
+    indices = sorted(np.argwhere(scores == maxima), key=lambda idx: scores[tuple(idx)], reverse=True)
+    selected = []
+    separation = np.deg2rad(separation_deg)
+    for idx in indices:
+        angles = [axis[i] for axis, i in zip(axes, idx)]
+        rotation = Rotation.from_euler("ZYZ", angles)
+        if exclude_identity and rotation.magnitude() < separation:
+            continue
+        if any((previous.inv() * rotation).magnitude() < separation for _, previous in selected):
+            continue
+        selected.append((tuple(idx), rotation))
+        if len(selected) == n_peaks:
+            break
+    return selected
